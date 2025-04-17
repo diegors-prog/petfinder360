@@ -1,0 +1,38 @@
+<div 
+    class="layout-container h-full min-h-screen w-full transition-colors duration-300"
+    [class.dark]="isDarkTheme"
+    [class.light]="!isDarkTheme">
+    
+    @if (isLoading) {
+    <mat-progress-bar mode="indeterminate" color="accent" class="fixed top-0 z-50"></mat-progress-bar>
+    }
+
+    @switch (currentLayout) {
+        @case ('auth') {
+            <app-auth-layout>
+                <router-outlet></router-outlet>
+            </app-auth-layout>
+        }
+        @case ('landing') {
+            <app-landing-layout>
+                <router-outlet></router-outlet>
+            </app-landing-layout>
+        }
+        <!-- @case ('main') {
+            <app-main-layout [isMobile]="isMobile">
+                <router-outlet></router-outlet>
+            </app-main-layout>
+        } -->
+        <!-- @case ('custom') {
+          <app-custom-layout></app-custom-layout>
+        } -->
+        @default {
+            <!-- <app-main-layout [isMobile]="isMobile">
+                <router-outlet></router-outlet>
+            </app-main-layout> -->
+            <app-landing-layout>
+                <router-outlet></router-outlet>
+            </app-landing-layout>
+        }
+      }
+</div>

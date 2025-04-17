@@ -1,0 +1,318 @@
+// Material Design Typography System
+// Based on Roboto font scale
+
+// Font Family
+$font-family-primary: 'Roboto', 'Helvetica', 'Arial', sans-serif;
+$font-family-secondary: 'Roboto Condensed', 'Helvetica', 'Arial', sans-serif;
+$font-family-monospace: 'Roboto Mono', monospace;
+
+// Font Weights
+$font-weight-light: 300;
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-bold: 700;
+
+// Font Sizes (px)
+$font-size-h1: 96px;
+$font-size-h2: 60px;
+$font-size-h3: 48px;
+$font-size-h4: 34px;
+$font-size-h5: 24px;
+$font-size-h6: 20px;
+$font-size-subtitle1: 16px;
+$font-size-subtitle2: 14px;
+$font-size-body1: 16px;
+$font-size-body2: 14px;
+$font-size-button: 14px;
+$font-size-caption: 12px;
+$font-size-overline: 10px;
+
+// Line Heights
+$line-height-h1: 1.167;
+$line-height-h2: 1.2;
+$line-height-h3: 1.167;
+$line-height-h4: 1.235;
+$line-height-h5: 1.334;
+$line-height-h6: 1.6;
+$line-height-subtitle1: 1.75;
+$line-height-subtitle2: 1.57;
+$line-height-body1: 1.5;
+$line-height-body2: 1.43;
+$line-height-button: 1.75;
+$line-height-caption: 1.66;
+$line-height-overline: 2.66;
+
+// Letter Spacing
+$letter-spacing-h1: -1.5px;
+$letter-spacing-h2: -0.5px;
+$letter-spacing-h3: 0px;
+$letter-spacing-h4: 0.25px;
+$letter-spacing-h5: 0px;
+$letter-spacing-h6: 0.15px;
+$letter-spacing-subtitle1: 0.15px;
+$letter-spacing-subtitle2: 0.1px;
+$letter-spacing-body1: 0.5px;
+$letter-spacing-body2: 0.25px;
+$letter-spacing-button: 1.25px;
+$letter-spacing-caption: 0.4px;
+$letter-spacing-overline: 1.5px;
+
+// Typography Mixins
+@mixin h1 {
+  font-family: $font-family-primary;
+  font-size: $font-size-h1;
+  font-weight: $font-weight-light;
+  line-height: $line-height-h1;
+  letter-spacing: $letter-spacing-h1;
+}
+
+@mixin h2 {
+  font-family: $font-family-primary;
+  font-size: $font-size-h2;
+  font-weight: $font-weight-light;
+  line-height: $line-height-h2;
+  letter-spacing: $letter-spacing-h2;
+}
+
+@mixin h3 {
+  font-family: $font-family-primary;
+  font-size: $font-size-h3;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-h3;
+  letter-spacing: $letter-spacing-h3;
+}
+
+@mixin h4 {
+  font-family: $font-family-primary;
+  font-size: $font-size-h4;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-h4;
+  letter-spacing: $letter-spacing-h4;
+}
+
+@mixin h5 {
+  font-family: $font-family-primary;
+  font-size: $font-size-h5;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-h5;
+  letter-spacing: $letter-spacing-h5;
+}
+
+@mixin h6 {
+  font-family: $font-family-primary;
+  font-size: $font-size-h6;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-h6;
+  letter-spacing: $letter-spacing-h6;
+}
+
+@mixin subtitle1 {
+  font-family: $font-family-primary;
+  font-size: $font-size-subtitle1;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-subtitle1;
+  letter-spacing: $letter-spacing-subtitle1;
+}
+
+@mixin subtitle2 {
+  font-family: $font-family-primary;
+  font-size: $font-size-subtitle2;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-subtitle2;
+  letter-spacing: $letter-spacing-subtitle2;
+}
+
+@mixin body1 {
+  font-family: $font-family-primary;
+  font-size: $font-size-body1;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-body1;
+  letter-spacing: $letter-spacing-body1;
+}
+
+@mixin body2 {
+  font-family: $font-family-primary;
+  font-size: $font-size-body2;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-body2;
+  letter-spacing: $letter-spacing-body2;
+}
+
+@mixin button {
+  font-family: $font-family-primary;
+  font-size: $font-size-button;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-button;
+  letter-spacing: $letter-spacing-button;
+  text-transform: uppercase;
+}
+
+@mixin caption {
+  font-family: $font-family-primary;
+  font-size: $font-size-caption;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-caption;
+  letter-spacing: $letter-spacing-caption;
+}
+
+@mixin overline {
+  font-family: $font-family-primary;
+  font-size: $font-size-overline;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-overline;
+  letter-spacing: $letter-spacing-overline;
+  text-transform: uppercase;
+}
+
+
+// Sistema tipográfico baseado no Material Design
+
+// Família de fontes
+// $font-family-base: 'Roboto', 'Helvetica Neue', sans-serif;
+// $font-family-display: 'Roboto', 'Helvetica Neue', sans-serif;
+// $font-family-mono: 'Roboto Mono', monospace;
+
+// Tamanhos de fonte
+//$font-size-xs: 0.75rem;    // 12px
+//$font-size-sm: 0.875rem;   // 14px
+//$font-size-base: 1rem;     // 16px
+//$font-size-lg: 1.125rem;   // 18px
+//$font-size-xl: 1.25rem;    // 20px
+//$font-size-2xl: 1.5rem;    // 24px
+//$font-size-3xl: 1.875rem;  // 30px
+//$font-size-4xl: 2.25rem;   // 36px
+//$font-size-5xl: 3rem;      // 48px
+//$font-size-6xl: 3.75rem;   // 60px
+
+// Pesos da fonte
+// $font-weight-light: 300;
+// $font-weight-regular: 400;
+// $font-weight-medium: 500;
+// $font-weight-bold: 700;
+
+// Altura da linha
+// $line-height-none: 1;
+// $line-height-tight: 1.25;
+// $line-height-snug: 1.375;
+// $line-height-normal: 1.5;
+// $line-height-relaxed: 1.625;
+// $line-height-loose: 2;
+
+// Variantes de texto 
+// $text-display-large: (
+//   font-size: $font-size-6xl,
+//   line-height: $line-height-tight,
+//   font-weight: $font-weight-regular,
+//   letter-spacing: -0.015em
+// );
+
+// $text-display-medium: (
+//   font-size: $font-size-5xl,
+//   line-height: $line-height-tight,
+//   font-weight: $font-weight-regular,
+//   letter-spacing: -0.0125em
+// );
+
+// $text-display-small: (
+//   font-size: $font-size-4xl,
+//   line-height: $line-height-tight,
+//   font-weight: $font-weight-regular,
+//   letter-spacing: -0.01em
+// );
+
+// $text-headline-large: (
+//   font-size: $font-size-3xl,
+//   line-height: $line-height-tight,
+//   font-weight: $font-weight-regular,
+//   letter-spacing: -0.005em
+// );
+
+// $text-headline-medium: (
+//   font-size: $font-size-2xl,
+//   line-height: $line-height-tight,
+//   font-weight: $font-weight-regular,
+//   letter-spacing: 0
+// );
+
+// $text-headline-small: (
+//   font-size: $font-size-xl,
+//   line-height: $line-height-snug,
+//   font-weight: $font-weight-medium,
+//   letter-spacing: 0
+// );
+
+// $text-body-large: (
+//   font-size: $font-size-base,
+//   line-height: $line-height-normal,
+//   font-weight: $font-weight-regular,
+//   letter-spacing: 0.005em
+// );
+
+// $text-body-medium: (
+//   font-size: $font-size-sm,
+//   line-height: $line-height-normal,
+//   font-weight: $font-weight-regular,
+//   letter-spacing: 0.0025em
+// );
+
+// $text-body-small: (
+//   font-size: $font-size-xs,
+//   line-height: $line-height-normal,
+//   font-weight: $font-weight-regular,
+//   letter-spacing: 0.004em
+// );
+
+// $text-label-large: (
+//   font-size: $font-size-sm,
+//   line-height: $line-height-tight,
+//   font-weight: $font-weight-medium,
+//   letter-spacing: 0.01em
+// );
+
+// $text-label-medium: (
+//   font-size: $font-size-xs,
+//   line-height: $line-height-tight,
+//   font-weight: $font-weight-medium,
+//   letter-spacing: 0.05em
+// );
+
+// $text-label-small: (
+//   font-size: 0.6875rem, // 11px
+//   line-height: $line-height-tight,
+//   font-weight: $font-weight-medium,
+//   letter-spacing: 0.06em
+// );
+
+// Exportar como variáveis CSS
+//:root {
+  // Fontes
+//   --font-family-base: #{$font-family-base};
+//   --font-family-display: #{$font-family-display};
+//   --font-family-mono: #{$font-family-mono};
+  
+  // Tamanhos
+//   --font-size-xs: #{$font-size-xs};
+//   --font-size-sm: #{$font-size-sm};
+//   --font-size-base: #{$font-size-base};
+//   --font-size-lg: #{$font-size-lg};
+//   --font-size-xl: #{$font-size-xl};
+//   --font-size-2xl: #{$font-size-2xl};
+//   --font-size-3xl: #{$font-size-3xl};
+//   --font-size-4xl: #{$font-size-4xl};
+//   --font-size-5xl: #{$font-size-5xl};
+//   --font-size-6xl: #{$font-size-6xl};
+  
+  // Pesos
+//   --font-weight-light: #{$font-weight-light};
+//   --font-weight-regular: #{$font-weight-regular};
+//   --font-weight-medium: #{$font-weight-medium};
+//   --font-weight-bold: #{$font-weight-bold};
+  
+  // Alturas de linha
+//   --line-height-none: #{$line-height-none};
+//   --line-height-tight: #{$line-height-tight};
+//   --line-height-snug: #{$line-height-snug};
+//   --line-height-normal: #{$line-height-normal};
+//   --line-height-relaxed: #{$line-height-relaxed};
+//   --line-height-loose: #{$line-height-loose};
+//}

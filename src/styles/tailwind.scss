@@ -1,0 +1,26 @@
+@tailwind utilities;
+
+/* Lightmode Scrollbar */
+::-webkit-scrollbar {
+    width: 1px;
+    height: 4px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background-color: #f7fafc; 
+  }
+  
+  /* Darkmode Scrollbar */
+  .dark ::-webkit-scrollbar {
+    width: 1px; 
+    height:4px !important; 
+  }
+  
+  .dark ::-webkit-scrollbar-thumb {
+    background-color: #697ea3; 
+    border-radius: 4px;
+  }
+  
+  .dark ::-webkit-scrollbar-track {
+    background-color: #2d3748;
+  }

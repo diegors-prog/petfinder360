@@ -1,0 +1,317 @@
+// Material Design Mixins
+@import '../tokens/breakpoints';
+@import '../tokens/colors';
+@import '../tokens/spacing';
+
+// Transition Helper
+@mixin transition($property: all, $duration: 0.3s, $timing: ease-in-out, $delay: 0s) {
+  transition-property: $property;
+  transition-duration: $duration;
+  transition-timing-function: $timing;
+  transition-delay: $delay;
+}
+
+// Button Base Styles
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-sizing: border-box;
+  outline: 0;
+  border: 0;
+  margin: 0;
+  border-radius: 4px;
+  padding: $spacing-sm $spacing-md;
+  cursor: pointer;
+  user-select: none;
+  vertical-align: middle;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.75;
+  letter-spacing: 0.02857em;
+  text-transform: uppercase;
+  min-width: 64px;
+  @include transition(background-color, 0.25s);
+
+  &:disabled {
+    cursor: default;
+    pointer-events: none;
+  }
+}
+
+// Contained Button
+@mixin button-contained($bg-color, $text-color) {
+  @include button-base;
+  background-color: $bg-color;
+  color: $text-color;
+  box-shadow: 0 3px 1px -2px rgba(0,0,0,0.2), 0 2px 2px 0 rgba(0,0,0,0.14), 0 1px 5px 0 rgba(0,0,0,0.12);
+
+  &:hover {
+    background-color: darken($bg-color, 8%);
+    box-shadow: 0 2px 4px -1px rgba(0,0,0,0.2), 0 4px 5px 0 rgba(0,0,0,0.14), 0 1px 10px 0 rgba(0,0,0,0.12);
+  }
+
+  &:active {
+    box-shadow: 0 5px 5px -3px rgba(0,0,0,0.2), 0 8px 10px 1px rgba(0,0,0,0.14), 0 3px 14px 2px rgba(0,0,0,0.12);
+  }
+
+  &:disabled {
+    background-color: rgba(0, 0, 0, 0.12);
+    color: rgba(0, 0, 0, 0.26);
+    box-shadow: none;
+  }
+}
+
+// Outlined Button
+@mixin button-outlined($color) {
+  @include button-base;
+  color: $color;
+  border: 1px solid currentColor;
+  background-color: transparent;
+
+  &:hover {
+    background-color: rgba($color, 0.08);
+  }
+
+  &:disabled {
+    color: rgba(0, 0, 0, 0.26);
+    border: 1px solid rgba(0, 0, 0, 0.12);
+  }
+}
+
+// Text Button
+@mixin button-text($color) {
+  @include button-base;
+  color: $color;
+  background-color: transparent;
+  padding: $spacing-sm $spacing-sm;
+
+  &:hover {
+    background-color: rgba($color, 0.08);
+  }
+
+  &:disabled {
+    color: rgba(0, 0, 0, 0.26);
+  }
+}
+
+// Icon Button
+@mixin button-icon {
+  @include button-base;
+  border-radius: 50%;
+  padding: $spacing-sm;
+  min-width: 0;
+  width: 40px;
+  height: 40px;
+}
+
+// Ripple Effect
+@mixin ripple-effect {
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    display: block;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    background-image: radial-gradient(circle, #000 10%, transparent 10.01%);
+    background-repeat: no-repeat;
+    background-position: 50%;
+    transform: scale(10, 10);
+    opacity: 0;
+    transition: transform 0.5s, opacity 1s;
+  }
+
+  &:active::after {
+    transform: scale(0, 0);
+    opacity: 0.2;
+    transition: 0s;
+  }
+}
+
+// Truncate Text
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Multi-line Truncate
+@mixin truncate-multiline($lines: 2) {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+}
+
+// Focus Ring
+@mixin focus-ring($color: $primary-main, $width: 2px) {
+  outline: none;
+  
+  &:focus-visible {
+    outline: $width solid $color;
+    outline-offset: 2px;
+  }
+}
+
+// Material Card
+@mixin card {
+  background-color: #fff;
+  border-radius: 4px;
+  box-shadow: 0 2px 1px -1px rgba(0,0,0,0.2), 0 1px 1px 0 rgba(0,0,0,0.14), 0 1px 3px 0 rgba(0,0,0,0.12);
+  overflow: hidden;
+}
+
+// Circle Badge
+@mixin badge-circle($size: 20px, $bg-color: $error-main, $color: #fff) {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+  align-content: center;
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+  background-color: $bg-color;
+  color: $color;
+  font-size: $size / 1.5;
+  font-weight: 500;
+}
+
+// Material Input
+@mixin input-base {
+  display: block;
+  width: 100%;
+  padding: $spacing-sm $spacing-md;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: rgba(0, 0, 0, 0.87);
+  background-color: #fff;
+  background-clip: padding-box;
+  border: 1px solid rgba(0, 0, 0, 0.23);
+  border-radius: 4px;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+
+  &:focus {
+    border-color: $primary-main;
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba($primary-main, 0.25);
+  }
+
+  &:disabled,
+  &[readonly] {
+    background-color: #e9ecef;
+    opacity: 1;
+  }
+}
+
+// Material Divider
+@mixin divider($direction: horizontal) {
+  @if $direction == horizontal {
+    border: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+    width: 100%;
+    margin: $spacing-md 0;
+  } @else {
+    border: none;
+    border-right: 1px solid rgba(0, 0, 0, 0.12);
+    height: 100%;
+    margin: 0 $spacing-md;
+  }
+}
+
+// Grid System
+@mixin make-grid-col($size, $columns: 12) {
+  flex: 0 0 percentage($size / $columns);
+  max-width: percentage($size / $columns);
+}
+
+// Generate grid column classes
+@mixin make-grid-columns($columns: 12, $breakpoints: $breakpoints) {
+  @each $breakpoint, $value in $breakpoints {
+    @include media-breakpoint-up($breakpoint) {
+      @for $i from 1 through $columns {
+        .col-#{$breakpoint}-#{$i} {
+          @include make-grid-col($i, $columns);
+        }
+      }
+    }
+  }
+}
+
+
+// Truncar texto com reticências
+@mixin truncate($lines: 1) {
+    @if $lines == 1 {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    } @else {
+      display: -webkit-box;
+      -webkit-line-clamp: $lines;
+      -webkit-box-orient: vertical;  
+      overflow: hidden;
+    }
+}
+
+// Centralizar absolutamente
+@mixin center-absolute {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+// Flexbox common patterns
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin flex-column {
+    display: flex;
+    flex-direction: column;
+}
+
+@mixin flex-row {
+    display: flex;
+    flex-direction: row;
+}
+
+// Material Design elevação (sombras)
+@mixin elevation($level) {
+    @if $level == 0 {
+      box-shadow: none;
+    } @else if $level == 1 {
+      box-shadow: 0 2px 1px -1px rgba(0,0,0,.2), 0 1px 1px 0 rgba(0,0,0,.14), 0 1px 3px 0 rgba(0,0,0,.12);
+    } @else if $level == 2 {
+      box-shadow: 0 3px 1px -2px rgba(0,0,0,.2), 0 2px 2px 0 rgba(0,0,0,.14), 0 1px 5px 0 rgba(0,0,0,.12);
+    } @else if $level == 3 {
+      box-shadow: 0 3px 3px -2px rgba(0,0,0,.2), 0 3px 4px 0 rgba(0,0,0,.14), 0 1px 8px 0 rgba(0,0,0,.12);
+    } @else if $level == 4 {
+      box-shadow: 0 2px 4px -1px rgba(0,0,0,.2), 0 4px 5px 0 rgba(0,0,0,.14), 0 1px 10px 0 rgba(0,0,0,.12);
+    } @else if $level == 5 {
+      box-shadow: 0 3px 5px -1px rgba(0,0,0,.2), 0 5px 8px 0 rgba(0,0,0,.14), 0 1px 14px 0 rgba(0,0,0,.12);
+    } @else if $level == 6 {
+      box-shadow: 0 3px 5px -1px rgba(0,0,0,.2), 0 6px 10px 0 rgba(0,0,0,.14), 0 1px 18px 0 rgba(0,0,0,.12);
+    } @else if $level == 7 {
+      box-shadow: 0 4px 5px -2px rgba(0,0,0,.2), 0 7px 10px 1px rgba(0,0,0,.14), 0 2px 16px 1px rgba(0,0,0,.12);
+    } @else if $level == 8 {
+      box-shadow: 0 5px 5px -3px rgba(0,0,0,.2), 0 8px 10px 1px rgba(0,0,0,.14), 0 3px 14px 2px rgba(0,0,0,.12);
+    } @else if $level == 9 {
+      box-shadow: 0 5px 6px -3px rgba(0,0,0,.2), 0 9px 12px 1px rgba(0,0,0,.14), 0 3px 16px 2px rgba(0,0,0,.12);
+    } @else if $level == 10 {
+      box-shadow: 0 6px 6px -3px rgba(0,0,0,.2), 0 10px 14px 1px rgba(0,0,0,.14), 0 4px 18px 3px rgba(0,0,0,.12);
+    } @else if $level == 11 {
+      box-shadow: 0 6px 7px -4px rgba(0,0,0,.2), 0 11px 15px 1px rgba(0,0,0,.14), 0 4px 20px 3px rgba(0,0,0,.12);
+    } @else if $level == 12 {
+      box-shadow: 0 7px 8px -4px rgba(0,0,0,.2), 0 12px 17px 2px rgba(0,0,0,.14), 0 5px 22px 4px rgba(0,0,0,.12);
+    }
+}
