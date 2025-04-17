@@ -31,7 +31,6 @@ export class LayoutComponent {
   currentLayout = 'landing';
   isMobile = false;
   isLoading = false;
-  isDarkTheme = false;
 
   ngOnInit(): void {
     // Observar mudanças de rota para determinar o layout apropriado
@@ -55,13 +54,6 @@ export class LayoutComponent {
       takeUntil(this.destroy$)
     ).subscribe(isMobile => {
       this.isMobile = isMobile;
-    });
-
-    // Observar mudanças de tema
-    this.themeService.isDarkTheme$.pipe(
-      takeUntil(this.destroy$)
-    ).subscribe(isDark => {
-      this.isDarkTheme = isDark;
     });
 
     // Inicializar detecção de tamanho de tela

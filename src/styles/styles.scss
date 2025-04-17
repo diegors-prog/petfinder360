@@ -3,4 +3,69 @@
 @use "tailwindcss/components";
 @use "tailwindcss/utilities";
 
-// Outros estilos globais...
+@use "@angular/material" as mat;
+
+// Variáveis CSS para uso em componentes não-Material - usando valores de cores fixos
+:root {
+  // Cores do tema claro
+  --primary-color: #673ab7; // Deep Purple 500
+  --primary-lighter: #d1c4e9; // Deep Purple 100
+  --primary-darker: #512da8; // Deep Purple 700
+  --accent-color: #ffd740; // Amber A200
+  --warn-color: #f44336; // Red 500
+  --text-color: rgba(0, 0, 0, 0.87);
+  --text-light: rgba(0, 0, 0, 0.6);
+  --background-color: #ffffff;
+  --card-background: #f5f5f5;
+  --border-color: #e0e0e0;
+}
+
+// Tema escuro
+html.dark-mode {
+  // Cores do tema escuro
+  --primary-color: #2196f3; // Blue 500
+  --primary-lighter: #bbdefb; // Blue 100
+  --primary-darker: #1976d2; // Blue 700
+  --accent-color: #ffd740; // Amber A200
+  --warn-color: #f44336; // Red 500
+  --text-color: rgba(255, 255, 255, 0.87);
+  --text-light: rgba(255, 255, 255, 0.6);
+  --background-color: #121212;
+  --card-background: #1e1e1e;
+  --border-color: #333333;
+}
+
+// Aplique o tema do Material Design
+html {
+  color-scheme: light;
+  @include mat.theme((
+    color: mat.$violet-palette,
+  ));
+}
+
+html.dark-mode {
+  color-scheme: dark;
+  @include mat.theme((
+    color: mat.$azure-palette,
+  ));
+}
+
+// Estilos para elementos não-Material
+body {
+  background-color: var(--background-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+// Aplicando estilos Tailwind condicionais para modo escuro
+.dark .bg-white {
+  background-color: var(--background-color) !important;
+}
+
+.dark .text-gray-600 {
+  color: var(--text-light) !important;
+}
+
+.dark .border-gray-200 {
+  border-color: var(--border-color) !important;
+}

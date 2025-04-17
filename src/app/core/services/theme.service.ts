@@ -1,111 +1,74 @@
 // services/theme.service.ts
-import { Injectable, signal } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { computed, effect, Injectable, signal } from '@angular/core';
 
 export type ThemeType = 'light' | 'dark' | 'system';
 
+export interface AppTheme {
+    name: ThemeType;
+    icon: string;
+  }
+
 @Injectable({
-  providedIn: 'root'
+providedIn: 'root'
 })
 export class ThemeService {
-  private _themeSignal = signal<ThemeType>('system');
-  private _isDarkTheme = new BehaviorSubject<boolean>(false);
-  
-  // Getters públicos
-  get theme(): ThemeType {
-    return this._themeSignal();
-  }
-  
-  get isDarkTheme$() {
-    return this._isDarkTheme.asObservable();
-  }
-  
-  constructor() {
-    this.initTheme();
-  }
-  
-  /**
-   * Inicializa o tema baseado nas preferências salvas ou do sistema
-   */
-  private initTheme(): void {
-    // Verifica se há um tema salvo no localStorage
-    const savedTheme = localStorage.getItem('theme') as ThemeType;
-    if (savedTheme) {
-      this._themeSignal.set(savedTheme);
-      this.applyTheme(savedTheme);
-    } else {
-      // Se não houver tema salvo, usa a preferência do sistema
-      this.applyTheme('light');
+    public appTheme = signal<'light' | 'dark' | 'system'>('system');
+    private prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+
+    public themes: AppTheme[] = [
+        { name: 'light', icon: 'light_mode' },
+        { name: 'dark', icon: 'dark_mode' },
+        { name: 'system', icon: 'desktop_windows' },
+    ];
+
+    selectedTheme = computed(() =>
+        this.themes.find((t) => t.name === this.appTheme())
+    );
+
+    isDarkMode = computed(() => {
+        const theme = this.appTheme();
+        if (theme === 'dark') return true;
+        if (theme === 'light') return false;
+        return this.prefersDarkScheme.matches;
+    });
+
+    getThemes() {
+        return this.themes;
     }
-  }
-  
-  /**
-   * Alterna entre os temas disponíveis
-   */
-  toggleTheme(): void {
-    const currentTheme = this._themeSignal();
-    let newTheme: ThemeType;
-    
-    switch (currentTheme) {
-      case 'light':
-        newTheme = 'dark';
-        break;
-      case 'dark':
-        newTheme = 'light';
-        break;
-      default:
-        newTheme = 'light';
+
+    setTheme(theme: 'light' | 'dark' | 'system') {
+        this.appTheme.set(theme);
     }
-    
-    this._themeSignal.set(newTheme);
-    this.applyTheme(newTheme);
-    localStorage.setItem('theme', newTheme);
-  }
-  
-  /**
-   * Define um tema específico
-   */
-  setTheme(theme: ThemeType): void {
-    this._themeSignal.set(theme);
-    this.applyTheme(theme);
-    localStorage.setItem('theme', theme);
-  }
-  
-  /**
-   * Aplica o tema definido ou detecta a preferência do sistema
-   */
-  private applyTheme(theme: ThemeType): void {
-    let isDark = false;
-    
-    if (theme === 'system') {
-      // Detecta preferência de tema do sistema
-      isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      
-      // Adiciona listener para alterações de tema do sistema
-      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-        if (this._themeSignal() === 'system') {
-          this._isDarkTheme.next(e.matches);
-          this.updateBodyClass(e.matches);
+
+    constructor() {
+        // Observar mudanças de preferência do sistema
+        this.prefersDarkScheme.addEventListener('change', (e) => {
+            if (this.appTheme() === 'system') {
+            this.updateThemeClasses();
+            }
+        });
+
+        // Aplicar o tema inicial e configurar effect para mudanças
+        effect(() => {
+            this.updateThemeClasses();
+        });
+    }
+
+    private updateThemeClasses() {
+        const isDark = this.isDarkMode();
+        const html = document.documentElement;
+        
+        // Atualizar a propriedade color-scheme
+        const colorScheme = this.appTheme() === 'system' ? 'light dark' : this.appTheme();
+        document.body.style.setProperty('color-scheme', colorScheme);
+        
+        // Adicionar/remover classes para estilos
+        if (isDark) {
+            html.classList.add('dark-mode');
+            html.classList.add('dark'); // Para compatibilidade com TailwindCSS
+        } else {
+            html.classList.remove('dark-mode');
+            html.classList.remove('dark');
         }
-      });
-    } else {
-      isDark = theme === 'dark';
     }
-    
-    this._isDarkTheme.next(isDark);
-    this.updateBodyClass(isDark);
-  }
-  
-  /**
-   * Atualiza as classes no elemento body
-   */
-  private updateBodyClass(isDark: boolean): void {
-    if (isDark) {
-      document.body.classList.add('dark');
-      document.body.classList.remove('light');
-    } else {
-      document.body.classList.add('light');
-      document.body.classList.remove('dark');
-    }
-  }
 }
