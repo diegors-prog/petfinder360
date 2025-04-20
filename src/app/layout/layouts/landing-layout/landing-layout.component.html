@@ -1,5 +1,4 @@
 <!-- <div class="landing-container min-h-screen flex flex-col">
-
     <mat-toolbar color="primary" class="mat-elevation-z2">
         <div class="container mx-auto px-4 flex justify-between items-center h-full">
         <a routerLink="/" class="text-2xl font-bold no-underline">MyApp</a>
@@ -15,148 +14,6 @@
         }
         
         <div class="flex items-center space-x-2">
-            
-            <a routerLink="/login" mat-button>Login</a>
-            <a routerLink="/register" mat-raised-button color="accent" class="hidden md:inline-block">Registrar</a>
-
-
-            <button mat-icon-button [mat-menu-trigger-for]="themeMenu">
-                <mat-icon>{{ themeService.selectedTheme()?.icon }}</mat-icon>
-              </button>
-              <mat-menu #themeMenu="matMenu">
-                @for (theme of themeService.getThemes(); track theme.name) {
-                <button
-                  [class.selected-theme]="themeService.selectedTheme()?.name === theme.name"
-                  mat-menu-item
-                  (click)="themeService.setTheme(theme.name)"
-                >
-                  <mat-icon>{{ theme.icon }}</mat-icon>
-                  <span>{{ theme.name | titlecase }}</span>
-                </button>
-                }
-              </mat-menu>
-
-            @if (isMobile) {
-            <button 
-                mat-icon-button 
-                aria-label="Menu de navegação"
-                (click)="toggleMobileMenu()">
-                <mat-icon>menu</mat-icon>
-            </button>
-            }
-        </div>
-        </div>
-    </mat-toolbar>
-
-  
-    @if (isMobile && mobileMenuOpen) {
-        <div class="mobile-menu bg-white dark:bg-gray-800 shadow-lg p-4 z-10">
-        <nav class="flex flex-col space-y-4">
-            <a routerLink="/features" class="mobile-nav-link" (click)="mobileMenuOpen = false">Recursos</a>
-            <a routerLink="/pricing" class="mobile-nav-link" (click)="mobileMenuOpen = false">Preços</a>
-            <a routerLink="/about" class="mobile-nav-link" (click)="mobileMenuOpen = false">Sobre</a>
-            <a routerLink="/contact" class="mobile-nav-link" (click)="mobileMenuOpen = false">Contato</a>
-            <a routerLink="/register" class="mobile-nav-link font-bold" (click)="mobileMenuOpen = false">Registrar</a>
-        </nav>
-        </div>
-    }
-
- 
-    <main class="flex-grow">
-        <button mat-raised-button color="primary">Botão Primário</button>
-        <button mat-raised-button color="accent">Botão de Destaque</button>
-        <button mat-raised-button color="warn">Botão de Aviso</button>
-        <ng-content></ng-content>
-    </main>
-
-
-    <footer>
-        <div class="container mx-auto px-4">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div>
-            <h3 class="text-lg font-bold mb-4">MyApp</h3>
-            <p class="text-gray-600 dark:text-gray-300">
-                Sua plataforma completa para gerenciamento de conteúdo e colaboração.
-            </p>
-            </div>
-            
-            <div>
-            <h4 class="text-md font-bold mb-4">Produto</h4>
-            <ul class="space-y-2">
-                <li><a routerLink="/features" class="footer-link">Recursos</a></li>
-                <li><a routerLink="/pricing" class="footer-link">Preços</a></li>
-                <li><a routerLink="/security" class="footer-link">Segurança</a></li>
-                <li><a routerLink="/enterprise" class="footer-link">Empresas</a></li>
-            </ul>
-            </div>
-            
-            <div>
-            <h4 class="text-md font-bold mb-4">Empresa</h4>
-            <ul class="space-y-2">
-                <li><a routerLink="/about" class="footer-link">Sobre nós</a></li>
-                <li><a routerLink="/careers" class="footer-link">Carreiras</a></li>
-                <li><a routerLink="/blog" class="footer-link">Blog</a></li>
-                <li><a routerLink="/contact" class="footer-link">Contato</a></li>
-            </ul>
-            </div>
-            
-            <div>
-            <h4 class="text-md font-bold mb-4">Legal</h4>
-            <ul class="space-y-2">
-                <li><a routerLink="/terms" class="footer-link">Termos de Uso</a></li>
-                <li><a routerLink="/privacy" class="footer-link">Política de Privacidade</a></li>
-                <li><a routerLink="/cookies" class="footer-link">Cookies</a></li>
-                <li><a routerLink="/gdpr" class="footer-link">GDPR</a></li>
-            </ul>
-            </div>
-        </div>
-        
-        <div class="mt-8 pt-4 border-t border-gray-200 dark:border-gray-700 flex flex-col md:flex-row justify-between items-center">
-            <p class="text-sm text-gray-600 dark:text-gray-400">
-            &copy; {{ currentYear }} MyApp. Todos os direitos reservados.
-            </p>
-            
-            <div class="flex space-x-4 mt-4 md:mt-0">
-            <a href="#" aria-label="Facebook" class="social-link">
-                <mat-icon>home</mat-icon>
-            </a>
-            <a href="#" aria-label="Twitter" class="social-link">
-                <mat-icon>twitter</mat-icon>
-            </a>
-            <a href="#" aria-label="Instagram" class="social-link">
-                <mat-icon>instagram</mat-icon>
-            </a>
-            <a href="#" aria-label="LinkedIn" class="social-link">
-                <mat-icon>linkedin</mat-icon>
-            </a>
-            </div>
-        </div>
-        </div>
-    </footer>
-</div> -->
-
-<div class="landing-container min-h-screen flex flex-col">
-    <mat-toolbar color="primary" class="mat-elevation-z2">
-        <div class="container mx-auto px-4 flex justify-between items-center h-full">
-        <a routerLink="/" class="text-2xl font-bold no-underline">MyApp</a>
-        
-
-        @if (!isMobile) {
-            <nav class="hidden md:flex space-x-6">
-                <a routerLink="/features">Recursos</a>
-                <a routerLink="/pricing">Preços</a>
-                <a routerLink="/about">Sobre</a>
-                <a routerLink="/contact">Contato</a>
-            </nav>
-        }
-        
-        <div class="flex items-center space-x-2">
-            <!-- <button 
-            mat-icon-button 
-            (click)="themeService.toggleTheme()"
-            [attr.aria-label]="(themeService.isDarkTheme$ | async) ? 'Switch to light theme' : 'Switch to dark theme'">
-            <mat-icon>{{ (themeService.isDarkTheme$ | async) ? 'light_mode' : 'dark_mode' }}</mat-icon>
-            </button> -->
             
             <a routerLink="/login" mat-button>Login</a>
             <a routerLink="/register" mat-raised-button color="accent" class="hidden md:inline-block">Registrar</a>
@@ -206,6 +63,137 @@
         <button mat-raised-button color="primary">Botão Primário</button>
         <button mat-raised-button color="accent">Botão de Destaque</button>
         <button mat-raised-button color="warn">Botão de Aviso</button>
+        <ng-content></ng-content>
+    </main>
+
+    <footer>
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                <h3 class="text-lg font-bold mb-4">MyApp</h3>
+                <p class="text-gray-600 dark:text-gray-300">
+                    Sua plataforma completa para gerenciamento de conteúdo e colaboração.
+                </p>
+                </div>
+                
+                <div>
+                <h4 class="text-md font-bold mb-4">Produto</h4>
+                <ul class="space-y-2">
+                    <li><a routerLink="/features" class="footer-link">Recursos</a></li>
+                    <li><a routerLink="/pricing" class="footer-link">Preços</a></li>
+                    <li><a routerLink="/security" class="footer-link">Segurança</a></li>
+                    <li><a routerLink="/enterprise" class="footer-link">Empresas</a></li>
+                </ul>
+                </div>
+                
+                <div>
+                <h4 class="text-md font-bold mb-4">Empresa</h4>
+                <ul class="space-y-2">
+                    <li><a routerLink="/about" class="footer-link">Sobre nós</a></li>
+                    <li><a routerLink="/careers" class="footer-link">Carreiras</a></li>
+                    <li><a routerLink="/blog" class="footer-link">Blog</a></li>
+                    <li><a routerLink="/contact" class="footer-link">Contato</a></li>
+                </ul>
+                </div>
+                
+                <div>
+                <h4 class="text-md font-bold mb-4">Legal</h4>
+                <ul class="space-y-2">
+                    <li><a routerLink="/terms" class="footer-link">Termos de Uso</a></li>
+                    <li><a routerLink="/privacy" class="footer-link">Política de Privacidade</a></li>
+                    <li><a routerLink="/cookies" class="footer-link">Cookies</a></li>
+                    <li><a routerLink="/gdpr" class="footer-link">GDPR</a></li>
+                </ul>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-4 border-t border-gray-200 dark:border-gray-700 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-sm text-gray-600 dark:text-gray-400">
+                &copy; {{ currentYear }} MyApp. Todos os direitos reservados.
+                </p>
+                
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                <a href="#" aria-label="Facebook" class="social-link">
+                    <mat-icon>home</mat-icon>
+                </a>
+                <a href="#" aria-label="Twitter" class="social-link">
+                    <mat-icon>twitter</mat-icon>
+                </a>
+                <a href="#" aria-label="Instagram" class="social-link">
+                    <mat-icon>instagram</mat-icon>
+                </a>
+                <a href="#" aria-label="LinkedIn" class="social-link">
+                    <mat-icon>linkedin</mat-icon>
+                </a>
+                </div>
+            </div>
+            </div>
+    </footer>
+</div> -->
+
+
+<div class="landing-container">
+    <mat-toolbar color="primary" class="mat-elevation-z2">
+        <div class="container mx-auto px-4 flex justify-between items-center h-full">
+            <a routerLink="/" class="text-2xl font-bold no-underline">MyApp</a>
+            
+            @if (!isMobile) {
+                <nav class="hidden md:flex space-x-6">
+                    <a routerLink="/features">Recursos</a>
+                    <a routerLink="/pricing">Preços</a>
+                    <a routerLink="/about">Sobre</a>
+                    <a routerLink="/contact">Contato</a>
+                </nav>
+            }
+            
+            <div class="flex items-center space-x-2">
+                <a routerLink="/login" mat-button>Login</a>
+                <a routerLink="/register" mat-raised-button color="accent" class="hidden md:inline-block">Registrar</a>
+
+                <button mat-icon-button [mat-menu-trigger-for]="themeMenu">
+                    <mat-icon>{{ themeService.selectedTheme()?.icon }}</mat-icon>
+                </button>
+                <mat-menu #themeMenu="matMenu">
+                    @for (theme of themeService.getThemes(); track theme.name) {
+                    <button
+                      [class.selected-theme]="themeService.selectedTheme()?.name === theme.name"
+                      mat-menu-item
+                      (click)="themeService.setTheme(theme.name)"
+                    >
+                      <mat-icon>{{ theme.icon }}</mat-icon>
+                      <span>{{ theme.name | titlecase }}</span>
+                    </button>
+                    }
+                </mat-menu>
+
+                @if (isMobile) {
+                <button 
+                    mat-icon-button 
+                    aria-label="Menu de navegação"
+                    (click)="toggleMobileMenu()">
+                    <mat-icon>menu</mat-icon>
+                </button>
+                }
+            </div>
+        </div>
+    </mat-toolbar>
+
+    @if (isMobile && mobileMenuOpen) {
+        <div class="mobile-menu p-4 z-10">
+            <nav class="flex flex-col space-y-4">
+                <a routerLink="/features" class="mobile-nav-link" (click)="mobileMenuOpen = false">Recursos</a>
+                <a routerLink="/pricing" class="mobile-nav-link" (click)="mobileMenuOpen = false">Preços</a>
+                <a routerLink="/about" class="mobile-nav-link" (click)="mobileMenuOpen = false">Sobre</a>
+                <a routerLink="/contact" class="mobile-nav-link" (click)="mobileMenuOpen = false">Contato</a>
+                <a routerLink="/register" class="mobile-nav-link font-bold" (click)="mobileMenuOpen = false">Registrar</a>
+            </nav>
+        </div>
+    }
+
+    <main class="flex-grow">
+        <button mat-raised-button class="button-primary">Botão Primário</button>
+        <button class="button-primary">Botão de Destaque</button>
+        <button mat-raised-button class="button-primary">Botão de Aviso</button>
         <ng-content></ng-content>
     </main>
 

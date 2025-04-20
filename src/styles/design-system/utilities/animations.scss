@@ -1,0 +1,51 @@
+// Animation durations
+:root {
+    --animation-fast: 0.2s;
+    --animation-normal: 0.3s;
+    --animation-slow: 0.5s;
+}
+
+// Animation mixins
+@mixin fade-in($duration: var(--animation-normal)) {
+    animation: fadeIn $duration ease-in;
+}
+
+@mixin scale-in($duration: var(--animation-normal)) {
+    animation: scaleIn $duration ease-out;
+}
+
+// Animation keyframes
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+// Transition utilities
+.transition-all {
+    transition: all var(--animation-normal) ease;
+}
+
+.transition-colors {
+    transition: background-color var(--animation-normal) ease, 
+            color var(--animation-normal) ease,
+            border-color var(--animation-normal) ease;
+}
+
+.transition-transform {
+    transition: transform var(--animation-normal) ease;
+}

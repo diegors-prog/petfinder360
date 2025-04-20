@@ -1,0 +1,8 @@
+@use 'sass:map';
+@use '../tokens/colors' as colors;
+
+html.dark-mode {
+    @each $name, $value in colors.$dark-theme-tokens {
+      --color-#{$name}: #{$value};
+    }
+}

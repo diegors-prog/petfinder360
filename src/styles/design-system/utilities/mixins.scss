@@ -1,0 +1,46 @@
+// Material Design Mixins
+// Container mixin
+@mixin container {
+  width: 100%;
+  padding-left: var(--container-padding);
+  padding-right: var(--container-padding);
+  margin-left: auto;
+  margin-right: auto;
+  
+  @include for-sm-up {
+    max-width: 540px;
+  }
+  
+  @include for-md-up {
+    max-width: 720px;
+  }
+  
+  @include for-lg-up {
+    max-width: 960px;
+  }
+  
+  @include for-xl-up {
+    max-width: 1140px;
+  }
+}
+
+// Card mixin
+@mixin card {
+  background-color: var(--color-surface);
+  border-radius: 4px;
+  padding: var(--card-padding);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+// Truncate text mixin
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Focus outline mixin
+@mixin focus-outline {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

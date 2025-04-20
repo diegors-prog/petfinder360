@@ -32,9 +32,7 @@
               }
             ],
             "styles": [
-              "src/styles/styles.scss",
-              "src/styles/theme.scss",
-              "src/styles/tailwind.scss"
+              "src/styles/styles.scss"
             ],
             "scripts": []
           },

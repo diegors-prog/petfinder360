@@ -1,0 +1,125 @@
+:host {
+    display: flex;
+    position: relative;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+  
+    // min-height: rem(32px);
+    padding: var(--spacing-2) var(--spacing-4);
+  
+    border: none;
+    border-radius: 5px;
+    background-color: var(--color-primary);
+  
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-normal);
+    cursor: pointer;
+    user-select: none;
+    transition: 50ms;
+  
+    &a {
+      padding: var(--spacing-1) var(--spacing-3);
+      background-color: transparent;
+      text-decoration: none;
+      color: var(--color-background);
+    }
+  
+    &[pet-round-button],
+    &[pet-outlined-button] {
+       box-shadow: inset 0 0 0 1px var(--color-secondary);
+    }
+    &[pet-round-button] {
+      border-radius: 10px;
+    }
+    &[pet-icon-button] {
+      padding: 0;
+    }
+    &[pet-icon-button].-filled {
+      &:hover {
+        // background-color: color("text", 0.06);
+      }
+    }
+    &[pet-icon-button].-outlined {
+      background-color: transparent;
+      border-radius: 7px;
+      &:hover {
+        // box-shadow: inset 0 0 0 1px color("text", 0.2);
+      }
+    }
+    &[pet-icon-button].-outlined.-active {
+      &::after {
+        content: "";
+        position: absolute;
+        // width: rem(24px);
+        // height: rem(24px);
+        border-radius: 3px;
+        // background-color: color("text", 0.1);
+      }
+    }
+    &:active,
+    &:focus {
+      // outline: 2px solid color("primary");
+      // outline-offset: -2px;
+      // box-shadow: inset -1px -1px 0 1px color("primary");
+    }
+  
+    &[color="primary"],
+    &[color="secondary"] {
+      &:active,
+      &:focus {
+        // outline: 2px solid color("text");
+        // outline-offset: -2px;
+        // box-shadow: inset -1px -1px 0 1px color("text");
+      }
+    }
+  
+    &[color="primary"] {
+      background-color: var(--color-primary);
+      color: var(--color-text-button);
+      &:hover, &:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px #fea, 0 0 0 4px #fb1;
+      }
+    }
+  
+    // &[color="secondary"] {
+    //   background-color: color("secondary");
+    //   &:hover {
+    //     background-color: color("secondary", 0.8);
+    //   }
+    // }
+  
+    // &[color="dark"] {
+    //   background-color: color("dark");
+    //   &:hover {
+    //     background-color: color("dark", 0.9);
+    //   }
+    // }
+  
+    // &[color="light"] {
+    //   background-color: color("light");
+    //   &:hover {
+    //     background-color: color("light", 0.9);
+    //   }
+    // }
+  
+    // &[color="white"],
+    // &[color="google"] {
+    //   background-color: color("white");
+    //   &:hover {
+    //     background-color: color("white", 0.9);
+    //   }
+    // }
+  
+    // &:disabled {
+    //   cursor: default;
+    //   background-color: color("primary", 0.1);
+    //   color:color("text");
+    //   &:hover {
+    //     color:color("text");
+    //     background-color: color("primary", 0.1);
+    //   }
+    // }
+}

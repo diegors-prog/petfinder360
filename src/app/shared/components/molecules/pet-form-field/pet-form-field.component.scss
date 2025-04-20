@@ -1,0 +1,28 @@
+.form-field {
+    margin-bottom: var(--spacing-4);
+    
+    &__label {
+      display: block;
+      margin-bottom: var(--spacing-1);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text--primary);
+    }
+    
+    &__required {
+      color: var(--color-error-light);
+      margin-left: var(--spacing-1);
+    }
+    
+    &__error {
+      margin-top: var(--spacing-1);
+      font-size: var(--font-size-sm);
+      color: var(--color-error-light);
+    }
+    
+    &__help {
+      margin-top: var(--spacing-1);
+      font-size: var(--font-size-sm);
+      color: var(--color-text-light);
+    }
+}

@@ -1,0 +1,8 @@
+@use 'sass:map';
+@use '../tokens/colors' as colors;
+
+:root {
+  @each $name, $value in colors.$light-theme-tokens {
+    --color-#{$name}: #{$value};
+  }
+}

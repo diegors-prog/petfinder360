@@ -38,11 +38,18 @@ export class ThemeService {
 
     setTheme(theme: 'light' | 'dark' | 'system') {
         this.appTheme.set(theme);
+        localStorage.setItem('app-theme', theme);
     }
 
     constructor() {
+        // Recuperar tema salvo
+        const savedTheme = localStorage.getItem('app-theme') as 'light' | 'dark' | 'system' | null;
+        if (savedTheme) {
+            this.appTheme.set(savedTheme);
+        }
+        
         // Observar mudanças de preferência do sistema
-        this.prefersDarkScheme.addEventListener('change', (e) => {
+        this.prefersDarkScheme.addEventListener('change', () => {
             if (this.appTheme() === 'system') {
             this.updateThemeClasses();
             }
@@ -57,10 +64,6 @@ export class ThemeService {
     private updateThemeClasses() {
         const isDark = this.isDarkMode();
         const html = document.documentElement;
-        
-        // Atualizar a propriedade color-scheme
-        const colorScheme = this.appTheme() === 'system' ? 'light dark' : this.appTheme();
-        document.body.style.setProperty('color-scheme', colorScheme);
         
         // Adicionar/remover classes para estilos
         if (isDark) {

@@ -1,0 +1,8 @@
+<input
+    [type]="type"
+    [placeholder]="placeholder"
+    [formControl]="control"
+    [attr.disabled]="disabled ? true : null"
+    [class.input--invalid]="invalid"
+    class="input"
+    (blur)="onTouched()">

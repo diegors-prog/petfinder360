@@ -1,0 +1,457 @@
+// Definição das cores baseadas no Material Design
+
+@use 'sass:map';
+@use '@angular/material' as mat;
+
+// Note: Color palettes are generated from primary: #FFBB11
+$palettes: (
+  primary: (
+    0: #000000,
+    10: #271900,
+    20: #412d00,
+    25: #4f3700,
+    30: #5d4200,
+    35: #6c4d00,
+    40: #7b5800,
+    50: #9b7000,
+    60: #bb8800,
+    70: #dda100,
+    80: #ffbb10,
+    90: #ffdea6,
+    95: #ffefd7,
+    98: #fff8f3,
+    99: #fffbff,
+    100: #ffffff,
+  ),
+  secondary: (
+    0: #000000,
+    10: #271900,
+    20: #412d00,
+    25: #4f3700,
+    30: #5c420a,
+    35: #694e16,
+    40: #765a21,
+    50: #917237,
+    60: #ad8c4e,
+    70: #c9a665,
+    80: #e7c17e,
+    90: #ffdea6,
+    95: #ffefd7,
+    98: #fff8f3,
+    99: #fffbff,
+    100: #ffffff,
+  ),
+  tertiary: (
+    0: #000000,
+    10: #181e00,
+    20: #2c3400,
+    25: #364000,
+    30: #404c00,
+    35: #4b5800,
+    40: #566500,
+    50: #6d7f00,
+    60: #859a00,
+    70: #9fb628,
+    80: #bad244,
+    90: #d5ee5d,
+    95: #e3fd6a,
+    98: #f6ffc2,
+    99: #fcffde,
+    100: #ffffff,
+  ),
+  neutral: (
+    0: #000000,
+    10: #201b11,
+    20: #362f25,
+    25: #423a2f,
+    30: #4d463a,
+    35: #595145,
+    40: #665d50,
+    50: #7f7668,
+    60: #998f81,
+    70: #b4aa9b,
+    80: #d0c5b5,
+    90: #ede1d0,
+    95: #fcefde,
+    98: #fff8f3,
+    99: #fffbff,
+    100: #ffffff,
+    4: #120d05,
+    6: #181309,
+    12: #251f15,
+    17: #2f291e,
+    22: #3b3429,
+    24: #3f382d,
+    87: #e4d8c8,
+    92: #f3e6d6,
+    94: #f9ecdc,
+    96: #fff2e1,
+  ),
+  neutral-variant: (
+    0: #000000,
+    10: #231a0b,
+    20: #392f1e,
+    25: #443a28,
+    30: #504532,
+    35: #5c513d,
+    40: #695d49,
+    50: #837560,
+    60: #9d8f78,
+    70: #b8a992,
+    80: #d5c4ac,
+    90: #f1e0c7,
+    95: #ffefd7,
+    98: #fff8f3,
+    99: #fffbff,
+    100: #ffffff,
+  ),
+  error: (
+    0: #000000,
+    10: #410002,
+    20: #690005,
+    25: #7e0007,
+    30: #93000a,
+    35: #a80710,
+    40: #ba1a1a,
+    50: #de3730,
+    60: #ff5449,
+    70: #ff897d,
+    80: #ffb4ab,
+    90: #ffdad6,
+    95: #ffedea,
+    98: #fff8f7,
+    99: #fffbff,
+    100: #ffffff,
+  ),
+  success: (
+    0: #051b0b,
+    10: #0a3116,
+    20: #114a23,
+    30: #1b6331,
+    40: #268f44,
+    50: #34b556,
+    60: #4ed96f,
+    70: #79e994,
+    80: #a6f3b9,
+    90: #d2fae0,
+    95: #e9fdf0,
+    99: #f6fef9,
+    100: #ffffff
+),
+  info: (
+    0: #001f3f,
+    10: #003366,
+    20: #004080,
+    30: #00509e,
+    40: #0066cc,
+    50: #0073e6,
+    60: #3399ff,
+    70: #66b3ff,
+    80: #99ccff,
+    90: #cce0ff,
+    95: #e6f2ff,
+    99: #f2faff,
+    100: #ffffff
+),
+  warning: (
+    0: #4d3c00,
+    10: #7a5e00,
+    20: #a57f00,
+    30: #d1a000,
+    40: #ffbb10,
+    50: #ffd740,
+    60: #ffe57f,
+    70: #fff59d,
+    80: #fff9c4,
+    90: #fffde7,
+    95: #fffef8,
+    99: #ffffff
+  ),
+);
+
+// Funções de utilidade para acessar cores
+@function get-color($palette, $tone) {
+  @return map.get($palettes, $palette, $tone);
+}
+
+// Função para criar uma escala de cores completa
+@function create-color-scale($palette-name) {
+  $palette: map.get($palettes, $palette-name);
+  $scale: ();
+  
+  @each $tone, $color in $palette {
+    $scale: map.set($scale, $tone, $color);
+  }
+  
+  @return $scale;
+}
+
+// Exportar paletas completas para uso em outros arquivos
+$primary-scale: create-color-scale(primary);
+$secondary-scale: create-color-scale(secondary);
+$tertiary-scale: create-color-scale(tertiary);
+$neutral-scale: create-color-scale(neutral);
+$neutral-variant-scale: create-color-scale(neutral-variant);
+$error-scale: create-color-scale(error);
+$success-scale: create-color-scale(success);
+$info-scale: create-color-scale(info);
+$warning-scale: create-color-scale(warning);
+
+// Definir tokens semânticos para tema claro
+$light-theme-tokens: (
+  // === BACKGROUND & SURFACE ===
+  background: get-color(neutral, 99),
+  surface: get-color(neutral, 98),
+  surface-variant: get-color(neutral-variant, 90),
+  surface-hover: get-color(neutral, 95),
+  surface-pressed: get-color(neutral, 90),
+  card: get-color(neutral, 96),
+  card-hover: get-color(neutral, 94),
+  overlay: rgba(0, 0, 0, 0.5),
+  border: get-color(neutral, 85),
+  divider: get-color(neutral, 80),
+
+  // === COMPONENTES PRIMÁRIOS ===
+  primary: get-color(primary, 80),
+  on-primary: get-color(primary, 20),
+  primary-container: get-color(primary, 90),
+  on-primary-container: get-color(primary, 10),
+
+  // === COMPONENTES SECUNDÁRIOS ===
+  secondary: get-color(secondary, 80),
+  on-secondary: get-color(secondary, 20),
+  secondary-container: get-color(secondary, 90),
+  on-secondary-container: get-color(secondary, 10),
+
+  // === COMPONENTES TERCIÁRIOS ===
+  tertiary: get-color(tertiary, 80),
+  on-tertiary: get-color(tertiary, 20),
+  tertiary-container: get-color(tertiary, 90),
+  on-tertiary-container: get-color(tertiary, 10),
+
+  // === ESTADOS DE ERRO ===
+  error: get-color(error, 40),
+  on-error: get-color(error, 100),
+  error-container: get-color(error, 90),
+  on-error-container: get-color(error, 10),
+
+  // === ESTADOS DE FEEDBACK ===
+  success: get-color(success, 40),
+  success-light: rgba(76, 175, 80, 0.15),
+  info: get-color(info, 40),
+  info-light: rgba(33, 150, 243, 0.15),
+  warning: get-color(warning, 40),
+  warning-light: rgba(255, 152, 0, 0.15),
+  error-light: rgba(244, 67, 54, 0.15),
+
+  // === ALERTAS ===
+  alert-success-bg: rgba(76, 175, 80, 0.08),
+  alert-info-bg: rgba(33, 150, 243, 0.08),
+  alert-warning-bg: rgba(255, 152, 0, 0.08),
+  alert-error-bg: rgba(244, 67, 54, 0.08),
+
+  // === TEXTO E ÍCONES ===
+  on-background: get-color(neutral, 10),
+  on-surface: get-color(neutral, 10),
+  on-surface-variant: get-color(neutral-variant, 30),
+  text-primary: get-color(neutral, 10),
+  text-secondary: get-color(neutral, 40),
+  text-disabled: get-color(neutral, 60),
+  text-inverse: get-color(neutral, 95),
+  text-placeholder: get-color(neutral, 50),
+  text-link: get-color(primary, 80),
+  text-button: get-color(neutral, 10),
+  
+
+  // === INPUTS ===
+  input-background: get-color(neutral, 98),
+  input-border: get-color(neutral, 80),
+  input-placeholder: get-color(neutral, 50),
+  input-focus-ring: get-color(primary, 80),
+
+  // === STATE COLORS ===
+  hover-button: get-color(primary, 70),
+  hover: rgba(0, 0, 0, 0.04),
+  focus: rgba(0, 0, 0, 0.08),
+  pressed: rgba(0, 0, 0, 0.1),
+  disabled: get-color(neutral, 80),
+
+  // === SKELETON ===
+  skeleton-base: get-color(neutral, 90),
+  skeleton-highlight: get-color(neutral, 95),
+
+  // === OUTROS ELEMENTOS ===
+  outline: get-color(neutral-variant, 50),
+  outline-variant: get-color(neutral-variant, 80),
+  shadow: get-color(neutral, 0)
+);
+
+
+// Definir tokens semânticos para tema escuro
+$dark-theme-tokens: (
+  // === BACKGROUND & SURFACE ===
+  background: get-color(neutral, 4),
+  surface: get-color(neutral, 20),
+  surface-variant: get-color(neutral-variant, 30),
+  surface-hover: get-color(neutral, 25),
+  surface-pressed: get-color(neutral, 30),
+  card: get-color(neutral, 22),
+  card-hover: get-color(neutral, 26),
+  overlay: rgba(0, 0, 0, 0.5),
+  border: get-color(neutral, 30),
+  divider: get-color(neutral, 40),
+
+  // === COMPONENTES PRIMÁRIOS ===
+  primary: get-color(primary, 80),
+  on-primary: get-color(primary, 100),
+  primary-container: get-color(primary, 30),
+  on-primary-container: get-color(primary, 90),
+
+  // === COMPONENTES SECUNDÁRIOS ===
+  secondary: get-color(secondary, 40),
+  on-secondary: get-color(secondary, 100),
+  secondary-container: get-color(secondary, 30),
+  on-secondary-container: get-color(secondary, 90),
+
+  // === COMPONENTES TERCIÁRIOS ===
+  tertiary: get-color(tertiary, 40),
+  on-tertiary: get-color(tertiary, 100),
+  tertiary-container: get-color(tertiary, 30),
+  on-tertiary-container: get-color(tertiary, 90),
+
+  // === ESTADOS DE ERRO ===
+  error: get-color(error, 80),
+  on-error: get-color(error, 20),
+  error-container: get-color(error, 30),
+  on-error-container: get-color(error, 90),
+
+  // === ESTADOS DE FEEDBACK ===
+  success: get-color(success, 80),
+  success-light: rgba(76, 175, 80, 0.15),
+  info: get-color(info, 80),
+  info-light: rgba(33, 150, 243, 0.15),
+  warning: get-color(warning, 80),
+  warning-light: rgba(255, 152, 0, 0.15),
+  error-light: rgba(244, 67, 54, 0.15),
+
+  // === ALERTAS ===
+  alert-success-bg: rgba(76, 175, 80, 0.08),
+  alert-info-bg: rgba(33, 150, 243, 0.08),
+  alert-warning-bg: rgba(255, 152, 0, 0.08),
+  alert-error-bg: rgba(244, 67, 54, 0.08),
+
+  // === TEXTO E ÍCONES ===
+  on-background: get-color(neutral, 90),
+  on-surface: get-color(neutral, 90),
+  on-surface-variant: get-color(neutral-variant, 80),
+  text-primary: get-color(neutral, 95),
+  text-secondary: get-color(neutral, 80),
+  text-disabled: get-color(neutral, 60),
+  text-inverse: get-color(neutral, 5),
+  text-placeholder: get-color(neutral, 50),
+  text-link: get-color(primary, 40),
+  text-button: get-color(neutral, 10),
+
+  // === INPUTS ===
+  input-background: get-color(neutral, 15),
+  input-border: get-color(neutral, 35),
+  input-placeholder: get-color(neutral, 50),
+  input-focus-ring: get-color(primary, 40),
+
+  // === STATE COLORS ===
+  hover-button: get-color(primary, 70),
+  hover: rgba(255, 255, 255, 0.08),
+  focus: rgba(255, 255, 255, 0.12),
+  pressed: rgba(255, 255, 255, 0.14),
+  disabled: get-color(neutral, 30),
+
+  // === SKELETON ===
+  skeleton-base: get-color(neutral, 30),
+  skeleton-highlight: get-color(neutral, 40),
+
+  // === OUTROS ELEMENTOS ===
+  outline: get-color(neutral-variant, 60),
+  outline-variant: get-color(neutral-variant, 30),
+  shadow: get-color(neutral, 0)
+);
+
+
+// Criar paletas Material Angular para uso direto
+// $material-primary-palette: mat.define-palette($palettes, primary, 80, 40, 90);
+// $material-accent-palette: mat.define-palette($palettes, secondary, 80, 40, 90);
+// $material-warn-palette: mat.define-palette($palettes, error, 40, 80, 90);
+$primary-palette: map.get($palettes, primary);
+$secondary-palette: map.get($palettes, secondary);
+$tertiary-palette: map.get($palettes, tertiary);
+$neutral-palette: map.get($palettes, neutral);
+$neutral-variant-palette: map.get($palettes, neutral-variant);
+$error-palette: map.get($palettes, error);
+
+// Exportar função de contraste alto
+@function high-contrast-value($light, $dark, $theme-type) {
+  @if ($theme-type == light) {
+    @return $light;
+  }
+  @if ($theme-type == dark) {
+    @return $dark;
+  }
+  @if ($theme-type == color-scheme) {
+    @return light-dark(#{$light}, #{$dark});
+  }
+  
+  @error 'Unknown theme-type #{$theme-type}. Expected light, dark, or color-scheme';
+}
+
+// Exportar o mixin de contraste alto (mantendo o que você já tinha)
+@mixin high-contrast-overrides($theme-type) {
+    @include mat.theme-overrides((
+      primary: _high-contrast-value(#3c2900, #ffeed4, $theme-type),
+      on-primary: _high-contrast-value(#ffffff, #000000, $theme-type),
+      primary-container: _high-contrast-value(#604400, #ffbb11, $theme-type),
+      on-primary-container: _high-contrast-value(#ffffff, #1a1000, $theme-type),
+      inverse-primary: _high-contrast-value(#ffbb10, #5f4300, $theme-type),
+      primary-fixed: _high-contrast-value(#604400, #ffdea6, $theme-type),
+      primary-fixed-dim: _high-contrast-value(#442f00, #ffbb10, $theme-type),
+      on-primary-fixed: _high-contrast-value(#ffffff, #000000, $theme-type),
+      on-primary-fixed-variant: _high-contrast-value(#ffffff, #190f00, $theme-type),
+      secondary: _high-contrast-value(#3c2900, #ffeed4, $theme-type),
+      on-secondary: _high-contrast-value(#ffffff, #000000, $theme-type),
+      secondary-container: _high-contrast-value(#5e450c, #e2bd7a, $theme-type),
+      on-secondary-container: _high-contrast-value(#ffffff, #120a00, $theme-type),
+      secondary-fixed: _high-contrast-value(#5e450c, #ffdea6, $theme-type),
+      secondary-fixed-dim: _high-contrast-value(#442f00, #e7c17e, $theme-type),
+      on-secondary-fixed: _high-contrast-value(#ffffff, #000000, $theme-type),
+      on-secondary-fixed-variant: _high-contrast-value(#ffffff, #190f00, $theme-type),
+      tertiary: _high-contrast-value(#283000, #e3fc69, $theme-type),
+      on-tertiary: _high-contrast-value(#ffffff, #000000, $theme-type),
+      tertiary-container: _high-contrast-value(#424e00, #bad244, $theme-type),
+      on-tertiary-container: _high-contrast-value(#ffffff, #0f1400, $theme-type),
+      tertiary-fixed: _high-contrast-value(#424e00, #d5ee5d, $theme-type),
+      tertiary-fixed-dim: _high-contrast-value(#2e3600, #bad244, $theme-type),
+      on-tertiary-fixed: _high-contrast-value(#ffffff, #000000, $theme-type),
+      on-tertiary-fixed-variant: _high-contrast-value(#ffffff, #0f1300, $theme-type),
+      background: _high-contrast-value(#fff8f3, #181309, $theme-type),
+      on-background: _high-contrast-value(#201b11, #ede1d0, $theme-type),
+      surface: _high-contrast-value(#fff8f3, #181309, $theme-type),
+      surface-dim: _high-contrast-value(#c2b7a8, #181309, $theme-type),
+      surface-bright: _high-contrast-value(#fff8f3, #574f43, $theme-type),
+      surface-container-lowest: _high-contrast-value(#ffffff, #000000, $theme-type),
+      surface-container: _high-contrast-value(#ede1d0, #362f25, $theme-type),
+      surface-container-high: _high-contrast-value(#dfd3c3, #423a2f, $theme-type),
+      surface-container-highest: _high-contrast-value(#d0c5b5, #4d463a, $theme-type),
+      on-surface: _high-contrast-value(#000000, #ffffff, $theme-type),
+      shadow: _high-contrast-value(#000000, #000000, $theme-type),
+      scrim: _high-contrast-value(#000000, #000000, $theme-type),
+      surface-tint: _high-contrast-value(#7b5800, #ffbb10, $theme-type),
+      inverse-surface: _high-contrast-value(#362f25, #ede1d0, $theme-type),
+      inverse-on-surface: _high-contrast-value(#ffffff, #000000, $theme-type),
+      outline: _high-contrast-value(#342b1a, #ffeed4, $theme-type),
+      outline-variant: _high-contrast-value(#534835, #d1c0a8, $theme-type),
+      error: _high-contrast-value(#600004, #ffece9, $theme-type),
+      on-error: _high-contrast-value(#ffffff, #000000, $theme-type),
+      error-container: _high-contrast-value(#98000a, #ffaea4, $theme-type),
+      on-error-container: _high-contrast-value(#ffffff, #220001, $theme-type),
+      surface-variant: _high-contrast-value(#f1e0c7, #504532, $theme-type),
+      on-surface-variant: _high-contrast-value(#000000, #ffffff, $theme-type),
+    ))
+}

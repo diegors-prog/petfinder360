@@ -1,0 +1,30 @@
+// Material Design Breakpoints
+// Based on common device sizes
+
+// Breakpoint values in pixels
+
+:root {
+    // Breakpoints
+    --breakpoint-xs: 0;
+    --breakpoint-sm: 600px;
+    --breakpoint-md: 960px; 
+    --breakpoint-lg: 1280px;
+    --breakpoint-xl: 1920px;
+}
+  
+  // Breakpoint mixins
+@mixin for-sm-up {
+    @media (min-width: 600px) { @content; }
+}
+  
+@mixin for-md-up {
+    @media (min-width: 960px) { @content; }
+}
+  
+@mixin for-lg-up {
+    @media (min-width: 1280px) { @content; }
+}
+  
+@mixin for-xl-up {
+    @media (min-width: 1920px) { @content; }
+}

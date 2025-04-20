@@ -1,4 +1,6 @@
-@tailwind utilities;
+@use "tailwindcss/base";
+@use "tailwindcss/components";
+@use "tailwindcss/utilities";
 
 /* Lightmode Scrollbar */
 ::-webkit-scrollbar {

@@ -18,7 +18,6 @@ import { MatMenuModule } from '@angular/material/menu';
     MatToolbarModule,
     MatButtonModule,
     MatMenuModule,
-    NgClass
   ],
   templateUrl: './landing-layout.component.html',
   styleUrl: './landing-layout.component.scss'
