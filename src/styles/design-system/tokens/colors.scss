@@ -375,14 +375,24 @@ $dark-theme-tokens: (
   shadow: get-color(neutral, 0)
 );
 
+$_rest: (
+  secondary: map.get($palettes, secondary),
+  neutral: map.get($palettes, neutral),
+  neutral-variant: map.get($palettes,  neutral-variant),
+  error: map.get($palettes, error),
+);
+
+$primary-palette: map.merge(map.get($palettes, primary), $_rest);
+$tertiary-palette: map.merge(map.get($palettes, tertiary), $_rest);
+
 
 // Criar paletas Material Angular para uso direto
 // $material-primary-palette: mat.define-palette($palettes, primary, 80, 40, 90);
 // $material-accent-palette: mat.define-palette($palettes, secondary, 80, 40, 90);
 // $material-warn-palette: mat.define-palette($palettes, error, 40, 80, 90);
-$primary-palette: map.get($palettes, primary);
-$secondary-palette: map.get($palettes, secondary);
-$tertiary-palette: map.get($palettes, tertiary);
+// $primary-palette: map.get($palettes, primary);
+// $secondary-palette: map.get($palettes, secondary);
+//$tertiary-palette: map.get($palettes, tertiary);
 $neutral-palette: map.get($palettes, neutral);
 $neutral-variant-palette: map.get($palettes, neutral-variant);
 $error-palette: map.get($palettes, error);

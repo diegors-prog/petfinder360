@@ -1,9 +1,63 @@
-@use "tailwindcss/base";
 @use "tailwindcss/components";
 @use "tailwindcss/utilities";
 
+@use "@angular/material" as mat;
+@use './design-system/tokens/colors.scss' as my-theme;
+
 // Design system
 @use 'design-system';
+
+// Aplicando estilos Tailwind condicionais para modo escuro
+// Aplique o tema do Material Design
+// html {
+//   color-scheme: light;
+//   @include mat.theme((
+//     color: mat.$cyan-palette,
+//   ));
+// }
+
+html {
+  @include mat.theme((
+    color: (
+      primary: my-theme.$primary-palette,
+      tertiary: my-theme.$tertiary-palette,
+    ),
+  ));
+}
+
+html.dark-mode {
+  color-scheme: dark;
+  @include mat.theme((
+    color: (
+      primary: my-theme.$primary-palette,
+      tertiary: my-theme.$tertiary-palette,
+    ),
+  ));
+}
+
+// html {
+//   @include mat.theme((
+//     color: (
+//       primary: my-theme.$primary-palette,
+//       tertiary: my-theme.$tertiary-palette,
+//       theme-type: dark,
+//     ),
+//     typography: Roboto,
+//     density: 0,
+//   ));
+
+//   // Use high contrast dark theme colors when users prefer contrast
+//   @media (prefers-contrast: more) {
+//     @include my-theme.high-contrast-overrides(dark);
+//   }
+// }
+
+// Estilos para elementos não-Material
+body {
+  background-color: var(--background-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
 
 // Aplicando estilos Tailwind condicionais para modo escuro
 .dark .bg-white {

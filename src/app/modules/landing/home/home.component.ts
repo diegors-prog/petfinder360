@@ -9,6 +9,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, UntypedFormBuilder, Untype
 import { PetFormFieldComponent } from '../../../shared/components/molecules/pet-form-field/pet-form-field.component';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { InputFieldComponent } from '../../../shared/components/molecules/input-field/input-field.component';
 
 @Component({
   selector: 'landing-home',
@@ -17,7 +18,7 @@ import { MatInputModule } from '@angular/material/input';
   encapsulation: ViewEncapsulation.None,
   standalone: true,
   imports: [MatButtonModule, RouterLink, MatIconModule, ButtonComponent, MatProgressSpinnerModule, PetButtonComponent, ReactiveFormsModule, PetFormFieldComponent, MatFormFieldModule,
-    MatInputModule],
+    MatInputModule, InputFieldComponent],
 })
 export class LandingHomeComponent implements OnInit {
   formGroup: FormGroup = new FormGroup({});
@@ -52,6 +53,7 @@ export class LandingHomeComponent implements OnInit {
           '',
           [Validators.required],
       ],
+      name: ['', [Validators.required]],
     });
   }
   
@@ -62,6 +64,15 @@ export class LandingHomeComponent implements OnInit {
       this.markFormGroupTouched(this.formGroup);
     }
   }
+
+  onSubmit2(): void {
+    if (this.signInForm.valid) {
+      console.log('Form submitted:', this.signInForm.value);
+    } else {
+      this.markFormGroupTouched(this.signInForm);
+    }
+  }
+  
   
   onCancel(): void {
     this.formCancel.emit();

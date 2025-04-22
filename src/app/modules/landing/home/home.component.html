@@ -83,5 +83,36 @@
                 </mat-error>
             }
         </mat-form-field>
+
+        <!-- Nome do usuário -->
+        <input-field
+            formControlName="name"
+            label="Nome completo"
+            placeholder="Digite seu nome completo"
+            [required]="true"
+            [errorMessages]="[
+            { type: 'required', message: 'Nome é obrigatório' },
+            { type: 'minlength', message: 'Nome deve ter pelo menos 3 caracteres' }
+            ]"
+            [minLength]="3"
+        ></input-field>
+
+        <button
+            class="fuse-mat-button-large mt-6 w-full"
+            mat-flat-button
+            [color]="'primary'"
+            [disabled]="signInForm.pristine || signInForm.invalid"
+            (click)="onSubmit2()"
+        >
+            @if (!signInForm.disabled) {
+                <span> Iniciar </span>
+            }
+            @if (signInForm.disabled) {
+                <mat-progress-spinner
+                    [diameter]="24"
+                    [mode]="'indeterminate'"
+                ></mat-progress-spinner>
+            }
+        </button>
     </form>
 </div>

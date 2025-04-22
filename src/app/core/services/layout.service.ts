@@ -19,6 +19,8 @@ export class LayoutService {
   // Constantes para rotas
   private ROUTE_CONFIG: Record<string, LayoutType> = {
     '/auth': 'auth',
+    '/sign-in': 'auth',
+    '/sign-up': 'auth',
     '/login': 'auth',
     '/register': 'auth',
     '/forgot-password': 'auth',

@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
+import { NavigationEnd, Router, RouterOutlet, Scroll } from '@angular/router';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { LayoutService } from '../core/services/layout.service';
 import { filter, Subject, takeUntil } from 'rxjs';
@@ -24,21 +24,24 @@ import { AuthLayoutComponent } from './layouts/auth-layout/auth-layout.component
 })
 export class LayoutComponent {
   private router = inject(Router);
+  private _changeDetectorRef = inject(ChangeDetectorRef);
   private layoutService = inject(LayoutService);
   private themeService = inject(ThemeService);
   private destroy$ = new Subject<void>();
 
-  currentLayout = 'landing';
+  layout = 'auth';
   isMobile = false;
   isLoading = false;
 
   ngOnInit(): void {
     // Observar mudanças de rota para determinar o layout apropriado
     this.router.events.pipe(
-      filter(event => event instanceof NavigationEnd),
+      filter(event => event instanceof Scroll && event.routerEvent instanceof NavigationEnd),
       takeUntil(this.destroy$)
     ).subscribe(() => {
-      this.currentLayout = this.layoutService.determineLayoutFromUrl(this.router.url);
+      this.layout = this.layoutService.determineLayoutFromUrl(this.router.url);
+      console.log('Layout:', this.layout);
+      this._changeDetectorRef.detectChanges();
       this.isLoading = false;
     });
 

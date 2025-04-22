@@ -26,4 +26,16 @@ export const routes: Routes = [
             {path: 'home', loadChildren: () => import('./modules/landing/home/home.routes')}
         ]
     },
+
+    // auth routes
+    {
+        path: '',
+        component: LayoutComponent,
+        data: {
+            layout: 'empty'
+        },
+        children: [
+            {path: 'auth', loadChildren: () => import('./modules/auth/sign-in/sign-in.routes')},
+        ]
+    },
 ];

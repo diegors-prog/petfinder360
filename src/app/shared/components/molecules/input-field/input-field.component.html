@@ -1,0 +1,31 @@
+<mat-form-field class="w-full" [appearance]="appearance" [floatLabel]="floatLabel">
+    @if (label) {
+        <mat-label>{{ label }}</mat-label>
+    }
+    
+    <input 
+      matInput
+      [id]="inputId"
+      [type]="type"
+      [formControl]="internalControl"
+      [placeholder]="placeholder"
+      [required]="required"
+      [readonly]="readonly"
+      [attr.aria-label]="ariaLabel || label"
+      [attr.aria-describedby]="ariaDescribedBy"
+      [attr.autocomplete]="autocomplete"
+      [attr.maxlength]="maxLength"
+      [attr.minlength]="minLength"
+      (blur)="onTouched()"
+    />
+    
+    @if (hint) {
+        <mat-hint>{{ hint }}</mat-hint>
+    }
+          
+    @if (internalControl.invalid && (internalControl.dirty || internalControl.touched)) {
+        <mat-error>
+            {{ getErrorMessage() }}
+        </mat-error>
+    }
+</mat-form-field>
