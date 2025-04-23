@@ -1,5 +1,11 @@
 import { Observable } from "rxjs";
 
+export type HttpPostParams = {
+    url: string
+    body?: any
+    headers?: any
+}
+
 export interface HttpPostClient {
-    post(url: string): Observable<any>
+    post(params: HttpPostParams): Observable<any>
 }

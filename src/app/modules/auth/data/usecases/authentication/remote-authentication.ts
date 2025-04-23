@@ -8,6 +8,6 @@ export class RemoteAuthentication {
     ) {}
 
     auth(): Observable<any> {
-        return this.httpPostClient.post(this.url);
+        return this.httpPostClient.post({ url: this.url });
     }
 }
