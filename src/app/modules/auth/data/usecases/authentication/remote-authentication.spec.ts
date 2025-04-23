@@ -1,7 +1,7 @@
-import { HttpPostClientSpy } from './../../test/mock-http-client';
-import { RemoteAuthentication } from '../authentication/remote-authentication';
+import { HttpPostClientSpy } from '@/modules/auth/data/test/mock-http-client';
+import { RemoteAuthentication } from '@/modules/auth/data/usecases/authentication/remote-authentication';
 import { faker } from '@faker-js/faker';
-import { mockAuthentication } from '../../../domain/test/mock-authentication';
+import { mockAuthentication } from '@/modules/auth/domain/test/mock-authentication';
 
 type SutType = {
   sut: RemoteAuthentication

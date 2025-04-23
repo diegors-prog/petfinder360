@@ -1,5 +1,5 @@
 import { Observable } from "rxjs";
-import { AccountModel } from "../models/account-model";
+import { AccountModel } from "@/modules/auth/domain/models/account-model";
 
 export type AuthenticationParams = {
     email: string;
@@ -7,5 +7,5 @@ export type AuthenticationParams = {
 }
 
 export interface Authentication {
-    signIn(params: AuthenticationParams): Observable<AccountModel>
+    auth(params: AuthenticationParams): Observable<AccountModel>
 }
