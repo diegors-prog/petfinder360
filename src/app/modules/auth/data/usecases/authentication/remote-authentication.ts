@@ -1,5 +1,6 @@
 import { Observable } from "rxjs";
 import { HttpPostClient } from "../../protocols/http/http-post-client";
+import { AuthenticationParams } from "../../../domain/usecases/authentication";
 
 export class RemoteAuthentication {
     constructor(
@@ -7,7 +8,7 @@ export class RemoteAuthentication {
         private readonly httpPostClient: HttpPostClient
     ) {}
 
-    auth(): Observable<any> {
-        return this.httpPostClient.post({ url: this.url });
+    auth(params: AuthenticationParams): Observable<any> {
+        return this.httpPostClient.post({ url: this.url, body: params });
     }
 }

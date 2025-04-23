@@ -7,6 +7,7 @@ export class HttpPostClientSpy implements HttpPostClient {
 
   post(params: HttpPostParams): Observable<any> {
     this.url = params.url;
+    this.body = params.body;
     return of(null);
   }
 }

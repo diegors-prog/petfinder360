@@ -1,6 +1,7 @@
 import { HttpPostClientSpy } from './../../test/mock-http-client';
 import { RemoteAuthentication } from '../authentication/remote-authentication';
 import { faker } from '@faker-js/faker';
+import { mockAuthentication } from '../../../domain/test/mock-authentication';
 
 type SutType = {
   sut: RemoteAuthentication
@@ -20,7 +21,14 @@ describe('RemoteAuthentication', () => {
   it('Should call HttpPostClient with correct URL', () => {
     const url = faker.internet.url();
     const { sut, httpPostClientSpy } = makeSut(url);
-    sut.auth(); // chama o método que deve usar o HttpPostClient
+    sut.auth(mockAuthentication()); // chama o método que deve usar o HttpPostClient
     expect(httpPostClientSpy.url).toBe(url); // verifica se a URL usada foi a correta
+  });
+
+  it('Should call HttpPostClient with correct body', () => {
+    const { sut, httpPostClientSpy } = makeSut();
+    const authenticationParams = mockAuthentication();
+    sut.auth(authenticationParams);
+    expect(httpPostClientSpy.body).toEqual(authenticationParams);
   });
 });
