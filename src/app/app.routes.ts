@@ -35,7 +35,7 @@ export const routes: Routes = [
             layout: 'empty'
         },
         children: [
-            {path: 'auth', loadChildren: () => import('./modules/auth/sign-in/sign-in.routes')},
+            {path: 'auth', loadChildren: () => import('./modules/auth/presentation/pages/sign-in/sign-in.routes')},
         ]
     },
 ];
