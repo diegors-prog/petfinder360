@@ -4,6 +4,7 @@ import { faker } from '@faker-js/faker';
 import { mockAuthentication } from '@/modules/auth/domain/test/mock-authentication';
 import { InvalidCredentialsError } from '@/modules/auth/domain/errors/invalid-credentials-error';
 import { HttpStatusCode } from '@/modules/auth/data/protocols/http/http-response';
+import { UnexpectedError } from '@/modules/auth/domain/errors/unexpected-error';
 
 type SutType = {
   sut: RemoteAuthentication
@@ -43,6 +44,45 @@ describe('RemoteAuthentication', () => {
     promise.subscribe({
       error: (error) => {
       expect(error).toEqual(new InvalidCredentialsError());
+      }
+    });
+  });
+
+  it('Should throw UnexpectedError if HttpPostClient returns 400', () => {
+    const { sut, httpPostClientSpy } = makeSut();
+    httpPostClientSpy.response = {
+      statusCode: HttpStatusCode.badRequest
+    }
+    const promise = sut.auth(mockAuthentication());
+    promise.subscribe({
+      error: (error) => {
+      expect(error).toEqual(new UnexpectedError());
+      }
+    });
+  });
+
+  it('Should throw UnexpectedError if HttpPostClient returns 500', () => {
+    const { sut, httpPostClientSpy } = makeSut();
+    httpPostClientSpy.response = {
+      statusCode: HttpStatusCode.serverError
+    }
+    const promise = sut.auth(mockAuthentication());
+    promise.subscribe({
+      error: (error) => {
+      expect(error).toEqual(new UnexpectedError());
+      }
+    });
+  });
+
+  it('Should throw UnexpectedError if HttpPostClient returns 500', () => {
+    const { sut, httpPostClientSpy } = makeSut();
+    httpPostClientSpy.response = {
+      statusCode: HttpStatusCode.notFound
+    }
+    const promise = sut.auth(mockAuthentication());
+    promise.subscribe({
+      error: (error) => {
+      expect(error).toEqual(new UnexpectedError());
       }
     });
   });

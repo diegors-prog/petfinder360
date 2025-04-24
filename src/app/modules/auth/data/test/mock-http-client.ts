@@ -6,7 +6,7 @@ export class HttpPostClientSpy implements HttpPostClient {
   url?: string;
   body?: any;
   response: HttpResponse<any> = {
-    statusCode: HttpStatusCode.noContent
+    statusCode: HttpStatusCode.ok
   }
 
   post(params: HttpPostParams): Observable<HttpResponse<any>> {
