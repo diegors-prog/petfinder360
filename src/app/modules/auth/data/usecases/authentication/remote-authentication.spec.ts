@@ -5,14 +5,16 @@ import { mockAuthentication } from '@/modules/auth/domain/test/mock-authenticati
 import { InvalidCredentialsError } from '@/modules/auth/domain/errors/invalid-credentials-error';
 import { HttpStatusCode } from '@/modules/auth/data/protocols/http/http-response';
 import { UnexpectedError } from '@/modules/auth/domain/errors/unexpected-error';
+import { AuthenticationParams } from '@/modules/auth/domain/usecases/authentication';
+import { AccountModel } from '@/modules/auth/domain/models/account-model';
 
 type SutType = {
   sut: RemoteAuthentication
-  httpPostClientSpy: HttpPostClientSpy
+  httpPostClientSpy: HttpPostClientSpy<AuthenticationParams, AccountModel>
 }
 
 const makeSut = (url: string = faker.internet.url()): SutType => {
-  const httpPostClientSpy = new HttpPostClientSpy();
+  const httpPostClientSpy = new HttpPostClientSpy<AuthenticationParams, AccountModel>();
   const sut = new RemoteAuthentication(url, httpPostClientSpy);
   return {
     sut,

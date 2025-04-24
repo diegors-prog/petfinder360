@@ -4,11 +4,12 @@ import { AuthenticationParams } from "@/modules/auth/domain/usecases/authenticat
 import { HttpStatusCode } from "../../protocols/http/http-response";
 import { InvalidCredentialsError } from "@/modules/auth/domain/errors/invalid-credentials-error";
 import { UnexpectedError } from "@/modules/auth/domain/errors/unexpected-error";
+import { AccountModel } from "@/modules/auth/domain/models/account-model";
 
 export class RemoteAuthentication {
     constructor(
         private readonly url: string,
-        private readonly httpPostClient: HttpPostClient
+        private readonly httpPostClient: HttpPostClient<AuthenticationParams, AccountModel>
     ) {}
 
     auth(params: AuthenticationParams): Observable<any> {
