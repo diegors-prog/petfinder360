@@ -1,4 +1,4 @@
-import { HttpResponse } from "@/modules/auth/data/protocols/http/http-response";
+import { HttpResponse } from ".";
 import { Observable } from "rxjs";
 
 export type HttpPostParams<T> = {

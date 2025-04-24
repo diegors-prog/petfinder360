@@ -1,12 +1,11 @@
-import { HttpPostClientSpy } from '@/modules/auth/data/test/mock-http-client';
-import { RemoteAuthentication } from '@/modules/auth/data/usecases/authentication/remote-authentication';
+import { RemoteAuthentication } from './remote-authentication';
+import { HttpStatusCode } from '@/modules/auth/data/protocols/http';
+import { HttpPostClientSpy } from '@/modules/auth/data/test';
+import { mockAuthentication, mockAuthenticationModel } from '@/modules/auth/domain/test';
+import { InvalidCredentialsError, UnexpectedError } from '@/modules/auth/domain/errors';
+import { AuthenticationParams } from '@/modules/auth/domain/usecases';
+import { AccountModel } from '@/modules/auth/domain/models';
 import { faker } from '@faker-js/faker';
-import { mockAuthentication, mockAuthenticationModel } from '@/modules/auth/domain/test/mock-authentication';
-import { InvalidCredentialsError } from '@/modules/auth/domain/errors/invalid-credentials-error';
-import { HttpStatusCode } from '@/modules/auth/data/protocols/http/http-response';
-import { UnexpectedError } from '@/modules/auth/domain/errors/unexpected-error';
-import { AuthenticationParams } from '@/modules/auth/domain/usecases/authentication';
-import { AccountModel } from '@/modules/auth/domain/models/account-model';
 
 type SutType = {
   sut: RemoteAuthentication

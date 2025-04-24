@@ -1,5 +1,5 @@
 import { Observable } from "rxjs";
-import { AccountModel } from "@/modules/auth/domain/models/account-model";
+import { AccountModel } from "@/modules/auth/domain/models";
 
 export type AuthenticationParams = {
     email: string;

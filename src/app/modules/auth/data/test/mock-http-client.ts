@@ -1,6 +1,5 @@
 import { Observable, of } from "rxjs";
-import { HttpPostClient, HttpPostParams } from "@/modules/auth/data/protocols/http/http-post-client";
-import { HttpResponse, HttpStatusCode } from "@/modules/auth/data/protocols/http/http-response";
+import { HttpPostClient, HttpPostParams, HttpResponse, HttpStatusCode } from "@/modules/auth/data/protocols/http";
 
 export class HttpPostClientSpy<T, R> implements HttpPostClient<T, R> {
   url?: string;

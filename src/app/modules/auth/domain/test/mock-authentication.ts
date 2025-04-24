@@ -1,4 +1,4 @@
-import { AuthenticationParams } from "@/modules/auth/domain/usecases/authentication";
+import { AuthenticationParams } from "@/modules/auth/domain/usecases";
 import { faker } from "@faker-js/faker";
 import { AccountModel } from "../models/account-model";
 
