@@ -2,6 +2,8 @@ import { HttpPostClientSpy } from '@/modules/auth/data/test/mock-http-client';
 import { RemoteAuthentication } from '@/modules/auth/data/usecases/authentication/remote-authentication';
 import { faker } from '@faker-js/faker';
 import { mockAuthentication } from '@/modules/auth/domain/test/mock-authentication';
+import { InvalidCredentialsError } from '@/modules/auth/domain/errors/invalid-credentials-error';
+import { HttpStatusCode } from '@/modules/auth/data/protocols/http/http-response';
 
 type SutType = {
   sut: RemoteAuthentication
@@ -30,5 +32,18 @@ describe('RemoteAuthentication', () => {
     const authenticationParams = mockAuthentication();
     sut.auth(authenticationParams);
     expect(httpPostClientSpy.body).toEqual(authenticationParams);
+  });
+
+  it('Should throw InvalidCredentialsError if HttpPostClient returns 401', () => {
+    const { sut, httpPostClientSpy } = makeSut();
+    httpPostClientSpy.response = {
+      statusCode: HttpStatusCode.unathorized
+    }
+    const promise = sut.auth(mockAuthentication());
+    promise.subscribe({
+      error: (error) => {
+      expect(error).toEqual(new InvalidCredentialsError());
+      }
+    });
   });
 });
