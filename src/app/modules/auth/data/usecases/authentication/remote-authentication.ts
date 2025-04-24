@@ -3,6 +3,7 @@ import { HttpPostClient } from "@/modules/auth/data/protocols/http/http-post-cli
 import { AuthenticationParams } from "@/modules/auth/domain/usecases/authentication";
 import { HttpStatusCode } from "../../protocols/http/http-response";
 import { InvalidCredentialsError } from "@/modules/auth/domain/errors/invalid-credentials-error";
+import { UnexpectedError } from "@/modules/auth/domain/errors/unexpected-error";
 
 export class RemoteAuthentication {
     constructor(
@@ -16,8 +17,14 @@ export class RemoteAuthentication {
                 switch (httpResponse.statusCode) {
                     case HttpStatusCode.unathorized:
                         throw new InvalidCredentialsError();
-                    default:
+                    case HttpStatusCode.badRequest:
+                        throw new UnexpectedError();
+                    case HttpStatusCode.ok:
                         return httpResponse.body;
+                    case HttpStatusCode.noContent:
+                        return null;
+                    default:
+                        throw new UnexpectedError();
                 }
             })
         );
