@@ -40,8 +40,8 @@ describe('RemoteAuthentication', () => {
     httpPostClientSpy.response = {
       statusCode: HttpStatusCode.unathorized
     }
-    const promise = sut.auth(mockAuthentication());
-    promise.subscribe({
+    const response = sut.auth(mockAuthentication());
+    response.subscribe({
       error: (error) => {
       expect(error).toEqual(new InvalidCredentialsError());
       }
@@ -53,8 +53,8 @@ describe('RemoteAuthentication', () => {
     httpPostClientSpy.response = {
       statusCode: HttpStatusCode.badRequest
     }
-    const promise = sut.auth(mockAuthentication());
-    promise.subscribe({
+    const response = sut.auth(mockAuthentication());
+    response.subscribe({
       error: (error) => {
       expect(error).toEqual(new UnexpectedError());
       }
@@ -66,8 +66,8 @@ describe('RemoteAuthentication', () => {
     httpPostClientSpy.response = {
       statusCode: HttpStatusCode.serverError
     }
-    const promise = sut.auth(mockAuthentication());
-    promise.subscribe({
+    const response = sut.auth(mockAuthentication());
+    response.subscribe({
       error: (error) => {
       expect(error).toEqual(new UnexpectedError());
       }
@@ -79,8 +79,8 @@ describe('RemoteAuthentication', () => {
     httpPostClientSpy.response = {
       statusCode: HttpStatusCode.notFound
     }
-    const promise = sut.auth(mockAuthentication());
-    promise.subscribe({
+    const response = sut.auth(mockAuthentication());
+    response.subscribe({
       error: (error) => {
       expect(error).toEqual(new UnexpectedError());
       }
