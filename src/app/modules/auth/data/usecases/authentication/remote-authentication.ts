@@ -14,7 +14,7 @@ export class RemoteAuthentication implements Authentication {
         return this.httpPostClient.post({ url: this.url, body: params }).pipe(
             map(httpResponse => {
                 switch (httpResponse.statusCode) {
-                    case HttpStatusCode.unathorized:
+                    case HttpStatusCode.unauthorized:
                         throw new InvalidCredentialsError();
                     case HttpStatusCode.badRequest:
                         throw new UnexpectedError();

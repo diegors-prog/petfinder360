@@ -39,7 +39,7 @@ describe('RemoteAuthentication', () => {
   it('Should throw InvalidCredentialsError if HttpPostClient returns 401', () => {
     const { sut, httpPostClientSpy } = makeSut();
     httpPostClientSpy.response = {
-      statusCode: HttpStatusCode.unathorized
+      statusCode: HttpStatusCode.unauthorized
     }
     const response = sut.auth(mockAuthentication());
     response.subscribe({
