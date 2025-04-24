@@ -1,7 +1,7 @@
 import { HttpPostClientSpy } from '@/modules/auth/data/test/mock-http-client';
 import { RemoteAuthentication } from '@/modules/auth/data/usecases/authentication/remote-authentication';
 import { faker } from '@faker-js/faker';
-import { mockAuthentication } from '@/modules/auth/domain/test/mock-authentication';
+import { mockAuthentication, mockAuthenticationModel } from '@/modules/auth/domain/test/mock-authentication';
 import { InvalidCredentialsError } from '@/modules/auth/domain/errors/invalid-credentials-error';
 import { HttpStatusCode } from '@/modules/auth/data/protocols/http/http-response';
 import { UnexpectedError } from '@/modules/auth/domain/errors/unexpected-error';
@@ -85,6 +85,21 @@ describe('RemoteAuthentication', () => {
     response.subscribe({
       error: (error) => {
       expect(error).toEqual(new UnexpectedError());
+      }
+    });
+  });
+
+  it('Should return an AccountModel if HttpPostClient returns 200', () => {
+    const { sut, httpPostClientSpy } = makeSut();
+    const httpResult = mockAuthenticationModel();
+    httpPostClientSpy.response = {
+      statusCode: HttpStatusCode.ok,
+      body: httpResult
+    }
+    const response = sut.auth(mockAuthentication());
+    response.subscribe({
+      next: (account) => {
+        expect(account).toEqual(httpResult);
       }
     });
   });
