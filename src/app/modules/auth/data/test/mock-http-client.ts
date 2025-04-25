@@ -1,10 +1,11 @@
 import { Observable, of } from "rxjs";
-import { HttpPostClient, HttpPostParams, HttpResponse, HttpStatusCode } from "@/modules/auth/data/protocols/http";
+import { HttpPostClient, HttpPostParams } from "@/modules/auth/data/protocols/http";
+import { HttpResponse, HttpStatusCode } from "@/core/types/http-response";
 
 export class HttpPostClientSpy<T, R> implements HttpPostClient<T, R> {
   url?: string;
   body?: T;
-  response: HttpResponse<any> = {
+  response: HttpResponse<R> = {
     statusCode: HttpStatusCode.ok
   }
 

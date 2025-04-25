@@ -1,5 +1,6 @@
 import { map, Observable } from "rxjs";
-import { HttpPostClient, HttpStatusCode } from "@/modules/auth/data/protocols/http";
+import { HttpStatusCode } from "@/core/types/http-response";
+import { HttpPostClient } from "@/modules/auth/data/protocols/http";
 import { Authentication, AuthenticationParams } from "@/modules/auth/domain/usecases";
 import { InvalidCredentialsError, UnexpectedError } from "@/modules/auth/domain/errors";
 import { AccountModel } from "@/modules/auth/domain/models";
