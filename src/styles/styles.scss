@@ -7,15 +7,6 @@
 // Design system
 @use 'design-system';
 
-// Aplicando estilos Tailwind condicionais para modo escuro
-// Aplique o tema do Material Design
-// html {
-//   color-scheme: light;
-//   @include mat.theme((
-//     color: mat.$cyan-palette,
-//   ));
-// }
-
 html {
   @include mat.theme((
     color: (
@@ -34,23 +25,6 @@ html.dark-mode {
     ),
   ));
 }
-
-// html {
-//   @include mat.theme((
-//     color: (
-//       primary: my-theme.$primary-palette,
-//       tertiary: my-theme.$tertiary-palette,
-//       theme-type: dark,
-//     ),
-//     typography: Roboto,
-//     density: 0,
-//   ));
-
-//   // Use high contrast dark theme colors when users prefer contrast
-//   @media (prefers-contrast: more) {
-//     @include my-theme.high-contrast-overrides(dark);
-//   }
-// }
 
 // Estilos para elementos não-Material
 body {
