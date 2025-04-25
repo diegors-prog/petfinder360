@@ -8,8 +8,15 @@ import { HttpPostClient, HttpPostParams } from '@/modules/auth/data/protocols/ht
 import { AuthenticationParams } from '@/modules/auth/domain/usecases';
 import { AccountModel } from '@/modules/auth/domain/models';
 
+type RegistrationParams = {
+    name: string;
+    email: string;
+    password: string;
+    company: string;
+}
+
 @Injectable({ providedIn: 'root' })
-export class AuthService implements HttpPostClient<AuthenticationParams, AccountModel> {
+export class AuthService implements HttpPostClient<any, any> {
     private _authenticated: boolean = false;
     private _httpClient = inject(HttpClient);
     private _userService = inject(UserService);
@@ -34,6 +41,10 @@ export class AuthService implements HttpPostClient<AuthenticationParams, Account
     // -----------------------------------------------------------------------------------------------------
 
     post(params: HttpPostParams<AuthenticationParams>): Observable<HttpResponse<AccountModel>> {
+        throw new Error('Method not implemented.');
+    }
+
+    postRegister(params: HttpPostParams<RegistrationParams>): Observable<HttpResponse<AccountModel>> {
         throw new Error('Method not implemented.');
     }
 
