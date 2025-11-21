@@ -1,0 +1,76 @@
+<form [formGroup]="signUpForm" (ngSubmit)="onSubmit()" class="ds-form mt-5">
+    @if (errorMessage) {
+        <div class="form-error">
+            {{ errorMessage }}
+        </div>
+    }
+
+    <input-field
+        formControlName="name"
+        label="Nome completo"
+        placeholder="Digite seu nome completo"
+        [required]="true"
+        [errorMessages]="[
+        { type: 'required', message: 'Nome é obrigatório' },
+        { type: 'minlength', message: 'Nome deve ter pelo menos 3 caracteres' }
+        ]"
+        [minLength]="3"
+    ></input-field>
+
+    <input-field
+        formControlName="email"
+        label="Email"
+        [type]="'email'"
+        placeholder="Enter your email"
+        [required]="true"
+        [errorMessages]="[
+          { type: 'required', message: 'Email is required' },
+          { type: 'email', message: 'Please enter a valid email address' }
+        ]"
+    ></input-field>
+    
+    <input-field
+        formControlName="password"
+        label="Password"
+        type="password"
+        placeholder="Enter your password"
+        [required]="true"
+        [minLength]="6"
+        [applyStrongPasswordValidator]="true"
+        [errorMessages]="[
+          { type: 'required', message: 'Password is required' },
+          { type: 'minlength', message: 'Password must be at least 6 characters' }
+        ]"
+    ></input-field>
+
+    <input-field
+          formControlName="confirmPassword"
+          label="confirmPassword"
+          type="password"
+          placeholder="Enter your confirm password"
+          [required]="true"
+          [minLength]="6"
+          [confirmPasswordControl]="passwordControl"
+          [errorMessages]="[
+            { type: 'required', message: 'Password is required' },
+            { type: 'minlength', message: 'Password must be at least 6 characters' }
+          ]"
+    ></input-field>
+    
+    <div class="form-actions">
+      <button pet-round-button color="primary" type="button" (click)="onSubmit()"
+            >
+            <!-- Entrar -->
+             @if (loading) {
+                <div class="d-flex align-items-center">
+                    <span>Carregando...</span>
+                    <div>
+                        <mat-spinner style="width: 40px; height: 20px;"></mat-spinner>
+                    </div>
+                </div>
+            } @else {
+                <span>Entrar</span>
+             }
+        </button>
+    </div>
+</form>

@@ -1,4 +1,25 @@
-<div class="h-full min-h-screen w-full transition-colors duration-300">
-    <ng-content></ng-content>
+<div class="auth-layout">
+  <!-- Layout de duas colunas que colapsa para uma em dispositivos móveis -->
+    <div class="auth-container">
+        <!-- Coluna do formulário (sempre visível) -->
+        <div class="auth-form-column">
+            <div class="auth-form-container">
+                <!-- O conteúdo do formulário virá aqui -->
+                <ng-content></ng-content>
+            </div>
+        </div>
+        
+        <!-- Coluna de banner (visível apenas em desktop) -->
+        @if (!isMobile) {
+            <div class="auth-banner-column">
+                <div class="auth-banner-content">
+                    <div class="logo-container">
+                        <img src="images/logo.svg" alt="Logo" class="auth-logo">
+                    </div>
+                    <h1 class="welcome-title">Nome da Aplicação</h1>
+                    <p class="welcome-message">Bem-vindo à nossa plataforma</p>
+                </div>
+            </div>
+        }
+    </div>
 </div>
-

@@ -1,0 +1,65 @@
+<form [formGroup]="signInForm" (ngSubmit)="onSubmit()" class="ds-form mt-5">
+    @if (errorMessage) {
+        <div class="form-error">
+            {{ errorMessage }}
+        </div>
+    }
+    
+    <input-field
+        formControlName="email"
+        label="E-mail"
+        [type]="'email'"
+        placeholder="Digite seu e-mail"
+        [required]="true"
+        [errorMessages]="[
+          { type: 'required', message: 'O e-mail é obrigatório.' },
+          { type: 'email', message: 'Por favor informe um e-mail valido.' }
+        ]"
+    ></input-field>
+    
+    <input-field
+        formControlName="password"
+        label="Senha"
+        type="password"
+        placeholder="Digite sua senha"
+        [required]="true"
+        [errorMessages]="[
+          { type: 'required', message: 'A senha é obrigatória.' }
+        ]"
+    ></input-field>
+
+    <div
+        class="mt-1.5 mb-8 inline-flex w-full items-center justify-between"
+    >
+        <mat-checkbox
+            #rememberMeCheckbox
+            class="-ml-2"
+            [color]="'primary'"
+            (change)="onRememberMeChange($event)"
+        >
+            Lembrar de mim
+        </mat-checkbox>
+        <a
+            class="text-md font-medium text-primary-500 hover:underline"
+            [routerLink]="['/forgot-password']"
+            >Esqueceu sua senha?
+        </a>
+    </div>
+    
+    <div class="form-actions w-full">
+      <button pet-round-button color="primary" type="button" (click)="onSubmit()" class="w-full"
+            >
+            <!-- Entrar -->
+             @if (loading) {
+                <div class="d-flex align-items-center">
+                    <span>Carregando...</span>
+                    <div>
+                        <mat-spinner style="width: 20px; height: 20px;"></mat-spinner>
+                    </div>
+                </div>
+            } @else {
+                <span>Entrar</span>
+             }
+        </button>
+    </div>
+</form>

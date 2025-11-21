@@ -6,7 +6,7 @@
     <input 
       matInput
       [id]="inputId"
-      [type]="type"
+      [type]="type === 'password' ? (passwordVisible ? 'text' : 'password') : type"
       [formControl]="internalControl"
       [placeholder]="placeholder"
       [required]="required"
@@ -18,6 +18,25 @@
       [attr.minlength]="minLength"
       (blur)="onTouched()"
     />
+
+    @if (iconName) {
+        <mat-icon matSuffix>
+            {{ iconName }}
+        </mat-icon>
+    }
+
+    @if (type === 'password') {
+        <button
+            mat-icon-button
+            type="button"
+            (click)="passwordVisible = !passwordVisible"
+            matSuffix
+        >
+        <mat-icon class="icon-size-5">
+            {{ passwordVisible ? 'visibility' : 'visibility_off' }}
+        </mat-icon>
+        </button>
+    }
     
     @if (hint) {
         <mat-hint>{{ hint }}</mat-hint>

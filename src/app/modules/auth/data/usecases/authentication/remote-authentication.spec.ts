@@ -1,5 +1,5 @@
 import { RemoteAuthentication } from './remote-authentication';
-import { HttpStatusCode } from '@/core/types/http-response';
+import { HttpStatusCode } from '@/core/types/http-response.types';
 import { HttpPostClientSpy } from '@/modules/auth/data/test';
 import { mockAuthentication, mockAuthenticationModel } from '@/modules/auth/domain/test';
 import { InvalidCredentialsError, UnexpectedError } from '@/modules/auth/domain/errors';

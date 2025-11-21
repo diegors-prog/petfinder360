@@ -78,6 +78,8 @@ $palettes: (
     100: #ffffff,
     4: #120d05,
     6: #181309,
+    8: #21252b,
+    2: #282c34,
     12: #251f15,
     17: #2f291e,
     22: #3b3429,
@@ -200,7 +202,7 @@ $warning-scale: create-color-scale(warning);
 // Definir tokens semânticos para tema claro
 $light-theme-tokens: (
   // === BACKGROUND & SURFACE ===
-  background: get-color(neutral, 99),
+  background: get-color(neutral, 98),
   surface: get-color(neutral, 98),
   surface-variant: get-color(neutral-variant, 90),
   surface-hover: get-color(neutral, 95),
@@ -216,6 +218,7 @@ $light-theme-tokens: (
   on-primary: get-color(primary, 20),
   primary-container: get-color(primary, 90),
   on-primary-container: get-color(primary, 10),
+  on-deda-primary: get-color(primary, 70),
 
   // === COMPONENTES SECUNDÁRIOS ===
   secondary: get-color(secondary, 80),
@@ -290,7 +293,7 @@ $light-theme-tokens: (
 // Definir tokens semânticos para tema escuro
 $dark-theme-tokens: (
   // === BACKGROUND & SURFACE ===
-  background: get-color(neutral, 4),
+  background: get-color(neutral, 8),
   surface: get-color(neutral, 20),
   surface-variant: get-color(neutral-variant, 30),
   surface-hover: get-color(neutral, 25),

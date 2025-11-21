@@ -1,0 +1,16 @@
+<div class="login-container">
+    
+    <sign-card-header
+        title="Entrar"
+        subtitle="Não tem uma conta?"
+        linkText="Cadastre-se"
+    />
+
+    <sign-in-form
+      [loading]="loading"
+      [errorMessage]="errorMessage"
+      [formValueCached]="formValueCached"
+      (formSubmit)="onFormSubmit($event)"
+      (rememberMe)="onRememberMe($event)">
+    </sign-in-form>
+</div>

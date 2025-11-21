@@ -1,0 +1,17 @@
+<div class="registration-container">
+    <div class="registration-header">
+      <h1>Welcome Back</h1>
+      <p>Please register to continue</p>
+    </div>
+    
+    <sign-up-form
+      [loading]="loading"
+      [errorMessage]="errorMessage"
+      (formSubmit)="onFormSubmit($event)">
+    </sign-up-form>
+    
+    <div class="registration-footer">
+      <p>Já tem conta? <a [routerLink]="['/sign-in']">Entrar</a></p>
+      <p><a [routerLink]="['/home']">Forgot password?</a></p>
+    </div>
+</div>

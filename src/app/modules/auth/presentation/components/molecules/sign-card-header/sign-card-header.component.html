@@ -1,0 +1,19 @@
+<!-- Logo -->
+<div class="w-12">
+    <img src="images/logo.svg" />
+</div>
+
+<!-- Title -->
+<div
+    class="mt-8 text-4xl font-extrabold leading-tight tracking-tight sign-text-color"
+>
+    {{ title }}
+</div>
+<div class="mt-0.5 flex items-baseline font-medium">
+    <div class="sign-text-color">{{ subtitle }}</div>
+    <a
+        class="ml-1 hover:underline"
+        [routerLink]="['/sign-up']"
+        >{{ linkText}}
+    </a>
+</div>

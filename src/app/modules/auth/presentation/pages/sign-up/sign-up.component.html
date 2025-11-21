@@ -1,1 +1,11 @@
-<p>sign-up works!</p>
+<div
+    class="flex min-w-0 flex-auto flex-col items-center sm:flex-row sm:justify-center md:items-start md:justify-start"
+>
+    <div class="login-page">
+        <sign-up-template
+            [loading]="isLoading"
+            [errorMessage]="error"
+            (register)="signUp($event)">
+        </sign-up-template>
+  </div>
+</div>

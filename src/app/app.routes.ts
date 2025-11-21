@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { LayoutComponent } from './layout/layout.component';
+import { NoAuthGuard } from './core/auth/guards';
 
 export const routes: Routes = [
     {path: '', pathMatch : 'full', redirectTo: 'home'},
@@ -27,15 +28,18 @@ export const routes: Routes = [
         ]
     },
 
-    // auth routes
+    // Auth routes for guests
     {
         path: '',
+        // canActivate: [NoAuthGuard],
+        // canActivateChild: [NoAuthGuard],
         component: LayoutComponent,
         data: {
             layout: 'empty'
         },
         children: [
-            {path: 'auth', loadChildren: () => import('./modules/auth/presentation/pages/sign-in/sign-in.routes')},
+            {path: 'sign-in', loadChildren: () => import('./modules/auth/presentation/pages/sign-in/sign-in.routes')},
+            {path: 'sign-up', loadChildren: () => import('./modules/auth/presentation/pages/sign-up/sign-up.routes')}
         ]
     },
 ];

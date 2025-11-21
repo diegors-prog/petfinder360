@@ -1,3 +1,5 @@
 export type AccountModel = {
-  accessToken: string
+  data: {
+    token: string;
+  }
 }

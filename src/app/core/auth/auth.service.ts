@@ -4,9 +4,6 @@ import { AuthUtils } from '.';
 import { UserService } from '@/core/user';
 import { catchError, from, Observable, of, switchMap, throwError } from 'rxjs';
 import { HttpResponse } from '../types';
-import { HttpPostClient, HttpPostParams } from '@/modules/auth/data/protocols/http';
-import { AuthenticationParams } from '@/modules/auth/domain/usecases';
-import { AccountModel } from '@/modules/auth/domain/models';
 
 type RegistrationParams = {
     name: string;
@@ -16,7 +13,7 @@ type RegistrationParams = {
 }
 
 @Injectable({ providedIn: 'root' })
-export class AuthService implements HttpPostClient<any, any> {
+export class AuthService {
     private _authenticated: boolean = false;
     private _httpClient = inject(HttpClient);
     private _userService = inject(UserService);
@@ -40,13 +37,6 @@ export class AuthService implements HttpPostClient<any, any> {
     // @ Public methods
     // -----------------------------------------------------------------------------------------------------
 
-    post(params: HttpPostParams<AuthenticationParams>): Observable<HttpResponse<AccountModel>> {
-        throw new Error('Method not implemented.');
-    }
-
-    postRegister(params: HttpPostParams<RegistrationParams>): Observable<HttpResponse<AccountModel>> {
-        throw new Error('Method not implemented.');
-    }
 
     /**
      * Forgot password
